@@ -1,0 +1,241 @@
+{
+  "common": {
+    "cancel": "Cancel", "close": "Close", "confirm": "Confirm", "copy": "Copy", "copied": "Copied", "copyFailed": "Couldn't copy to clipboard",
+    "creditExplain": "1 credit = 1 AI request", "go": "Start", "hide": "Hide", "show": "Show", "loadFailed": "Couldn't load", "none": "None",
+    "notFound": "Page not found", "optional": "Optional", "remove": "Remove", "removed": "Removed", "save": "Save", "saved": "Saved"
+  },
+  "nav": {
+    "docs": "Docs", "connect": "Connect", "skills": "Skills", "dashboard": "Dashboard", "admin": "Admin", "login": "Log in", "logout": "Log out",
+    "getKey": "Get an API key", "menu": "Menu", "main": "Main", "skip": "Skip to content"
+  },
+  "footer": { "tagline": "ai-agent-hub · self-hosted MCP + A2A + Skills", "apiInfo": "API info", "agentCard": "Agent card" },
+  "theme": {
+    "title": "Appearance", "mode": "Mode", "system": "System", "light": "Light", "dark": "Dark", "accent": "Accent color",
+    "accents": { "teal": "Teal", "blue": "Blue", "green": "Green", "amber": "Amber", "rose": "Rose", "graphite": "Graphite", "violet": "Violet" }
+  },
+  "language": { "title": "Language", "search": "Search languages" },
+  "roles": { "admin": "Admin", "user": "User" },
+  "status": { "active": "Active", "pending": "Pending", "approved": "Approved", "denied": "Denied", "revoked": "Revoked", "suspended": "Suspended", "expired": "Expired" },
+  "scopes": {
+    "skills:read": { "desc": "Read the skill catalog and instructions (MCP prompts/resources, REST, A2A)" },
+    "tools:basic": { "desc": "Deterministic tools (regex, JSON, hash, semver…) and /mcp access" },
+    "a2a:basic": { "desc": "Talk to the hub agent over A2A (skill and tool commands)" },
+    "ai:invoke": { "desc": "AI features (ask_agent, A2A free text). Needs admin approval" },
+    "automatic": "Automatic", "approval": "Admin approval", "free": "Free", "notHeld": "Not granted to your account yet"
+  },
+  "providers": {
+    "names": { "anthropic": "Anthropic", "openai": "OpenAI (or compatible)", "gemini": "Google Gemini" },
+    "short": { "anthropic": "Anthropic", "openai": "OpenAI", "gemini": "Gemini" },
+    "provider": "Provider", "apiKey": "API key", "model": "Model", "default": "default", "modelHint": "Leave empty to use the hub default",
+    "baseUrl": "Base URL", "baseUrlHint": "Optional — for OpenAI-compatible APIs such as OpenRouter or Ollama",
+    "storedEncrypted": "Stored encrypted and only used for your requests. It can't be viewed again.",
+    "byokTitle": "Your model keys", "byokDesc": "Bring your own key: AI requests use it first and don't spend hub credits.",
+    "notSet": "Not set", "add": "Add key", "replace": "Replace",
+    "removeTitle": "Remove the {provider} key?", "removeBody": "AI requests will fall back to hub credits, if you have any."
+  },
+  "home": {
+    "title": "One hub for every coding agent you use.",
+    "lead": "Give Claude Code, Gemini CLI, Codex, Copilot, Cursor and your own agents the same skills and dev tools — over standard MCP and A2A endpoints, with keys you control.",
+    "ctaPrimary": "Get a free API key", "ctaSecondary": "Connect a tool", "codeTitle": "Claude Code, in one command", "featuresLabel": "Features",
+    "features": {
+      "skills": { "title": "Reusable skills", "body": "Code review, commit messages, tests, debugging, refactoring, docs and security review as `SKILL.md` files any client can load.", "link": "Browse skills" },
+      "mcp": { "title": "MCP tools", "body": "Deterministic tools agents need constantly: regex, JSON, hashing, JWT, semver, commit lint and diffs. No model required.", "link": "See tools" },
+      "a2a": { "title": "A2A agent", "body": "An Agent2Agent endpoint with a public agent card, so other agents can discover and call the hub.", "link": "A2A guide" }
+    },
+    "flowTitle": "How access works",
+    "flow": {
+      "signup": { "title": "Sign up", "body": "Free features and a key, instantly." },
+      "keys": { "title": "Scope your keys", "body": "Separate keys with separate permissions." },
+      "request": { "title": "Request AI", "body": "Bring a model key or ask for credits." },
+      "approve": { "title": "Admin approves", "body": "Admins decide who gets AI access." }
+    },
+    "flowLink": "Read about access"
+  },
+  "auth": {
+    "loginTitle": "Welcome back", "loginLead": "Log in to manage your keys and access.", "loginButton": "Log in",
+    "noAccount": "No account yet?", "signupLink": "Create one", "haveAccount": "Already have an account?", "loginLink": "Log in",
+    "signupTitle": "Create your account", "signupLead": "Skills, MCP tools and A2A commands are free. AI features need admin approval.",
+    "name": "Name", "email": "Email", "password": "Password", "passwordHint": "At least 8 characters", "passwordShort": "Password must be at least 8 characters",
+    "aiTitle": "AI agent access",
+    "ai": {
+      "none": { "title": "Not now", "body": "Use free features only. You can request AI later." },
+      "byok": { "title": "I have a model API key", "body": "Use your own Anthropic, OpenAI or Gemini key. An admin enables AI for you." },
+      "credits": { "title": "Request hub credits", "body": "No key? Ask the admin for credits paid by the hub's key." }
+    },
+    "creditsRequested": "Credits requested", "reason": "What will you use it for?", "reasonHint": "Helps the admin decide",
+    "signupButton": "Create account", "doneTitle": "You're all set", "doneLead": "Here is your free-tier API key.",
+    "firstAdmin": "You're the first user, so this account is the hub admin.", "requestPending": "Your AI request is waiting for an admin. Track it in your dashboard.",
+    "connectTool": "Connect a tool", "goDashboard": "Go to dashboard"
+  },
+  "dash": {
+    "nav": { "overview": "Overview", "keys": "API keys", "ai": "AI access", "usage": "Usage" },
+    "welcome": "Hi, {name}",
+    "stats": { "keys": "Active keys", "active": "can call the hub", "access": "Access", "aiOn": "AI enabled", "free": "Free tier", "scopes": "{n} of 4 scopes", "credits": "AI credits", "ownKeys": "Own model keys" },
+    "checklist": {
+      "title": "Getting started", "progress": "{done} of {total} done",
+      "createKey": { "title": "Create an API key", "body": "One key per tool or machine makes revoking easy." },
+      "connect": { "title": "Connect a coding tool", "body": "Add the hub's MCP endpoint to Claude Code, Codex, Gemini CLI, Copilot…" },
+      "requestAi": { "title": "Get AI access", "body": "Add your own model key or ask for credits; an admin approves." },
+      "aiKey": { "title": "Use AI from a key", "body": "Add the ai:invoke scope to one of your keys." }
+    }
+  },
+  "keys": {
+    "lead": "Give each tool or machine its own key with only the scopes it needs.", "new": "New key", "newDesc": "The secret is shown once after creation.",
+    "create": "Create key", "name": "Name", "nameHint": "Something you'll recognise, e.g. the tool and machine", "scopes": "Scopes",
+    "expires": "Expires", "never": "Never", "days": "{n} days", "lastUsed": "Last used", "status": "Status",
+    "aiLocked": "ai:invoke unlocks after admin approval.", "requestAi": "Request AI access",
+    "createdTitle": "Your new API key", "shownOnce": "Copy it now — you won't be able to see it again.", "copiedIt": "I've copied it",
+    "editScopes": "Edit scopes", "editTitle": "Scopes for “{name}”", "editDesc": "Changes apply immediately to clients using this key.",
+    "revoke": "Revoke", "revokeTitle": "Revoke “{name}”?", "revokeBody": "Tools using this key will stop working immediately. This can't be undone.", "revoked": "Key revoked",
+    "emptyTitle": "No API keys yet", "emptyBody": "Create a key to connect your first tool.",
+    "effective": "A key can only use scopes your account holds: effective access = **key scopes ∩ account scopes**."
+  },
+  "ai": {
+    "lead": "Use the hub's AI agent from MCP (`ask_agent`), A2A or REST.", "enabled": "AI enabled", "pending": "Request pending", "notEnabled": "Not enabled",
+    "enabledHint": "AI is approved for your account. Add `ai:invoke` to a key to use it from your tools.",
+    "requestTitle": "Request access", "requestDesc": "Choose how you'll pay for model usage. An admin reviews every request.",
+    "requestMoreDesc": "Need more hub credits? Ask for a top-up.",
+    "kinds": {
+      "scope": { "title": "Enable AI with my own model key", "body": "Add your key below; requests use it and spend no credits." },
+      "credits": { "title": "Request hub credits", "body": "For when you don't have a model key. Each request uses one credit." }
+    },
+    "credits": "Credits", "send": "Send request", "requestSent": "Request sent — an admin will review it",
+    "requested": "Requested", "what": "Request", "note": "Note", "nCredits": "{n} credits"
+  },
+  "usage": {
+    "lead": "Calls made with your keys across MCP, A2A and REST.", "calls": "Calls", "tokens": "Model tokens", "credits": "Credits used",
+    "byAction": "By action", "recent": "Recent activity", "channel": "Channel", "action": "Action", "ok": "OK", "failed": "Failed",
+    "emptyTitle": "No activity yet", "emptyBody": "Connect a tool with one of your keys and calls will show up here."
+  },
+  "admin": {
+    "only": "This page is for admins only.",
+    "nav": { "requests": "Requests", "users": "Users", "providers": "Model providers" },
+    "requestsLead": "Review AI access and credit requests.",
+    "stats": { "pending": "Pending", "users": "Users", "hubKeys": "Hub model keys", "hubKeysHint": "fund AI credits", "creditsSpent": "{n} credits spent" },
+    "noHubKey": "No hub model key is configured, so granted credits can't be used yet. Add one under Model providers.",
+    "noPendingTitle": "You're all caught up", "noPendingBody": "New AI access and credit requests will appear here.",
+    "wants": "wants", "wantsCredits": "wants {n} credits", "notePlaceholder": "Note (optional)", "approve": "Approve", "deny": "Deny",
+    "approved": "Approved {email}", "denied": "Denied {email}",
+    "usersLead": "Click a user to change role, status, scopes or credits.", "searchUsers": "Search by email or name",
+    "userCount": { "one": "{count} user", "other": "{count} users" },
+    "noUsers": "No users match", "user": "User", "role": "Role", "joined": "Joined {date}", "ownKeys": "own keys",
+    "accountScopes": "Account scopes", "selfNote": "You can't change your own role or status.",
+    "providersLead": "Keys the hub uses for users with AI credits. Users with their own key use theirs."
+  },
+  "docs": {
+    "groups": { "start": "Get started", "connect": "Connect", "reference": "Reference" },
+    "nav": { "overview": "Overview", "quickstart": "Self-host", "access": "Accounts & access", "clients": "Connect coding tools", "skills": "Skills", "mcp": "MCP endpoint", "a2a": "A2A endpoint", "api": "REST API" },
+    "previous": "Previous", "next": "Next", "pager": "Pagination", "onThisPage": "On this page",
+    "overview": {
+      "lead": "ai-agent-hub is a self-hosted server that gives coding tools and agents **reusable skills**, **dev tools over MCP**, and an **A2A agent** — with per-user API keys and admin-approved AI access.",
+      "endpoint": "Endpoint", "auth": "Auth", "mcp": "MCP (Streamable HTTP)", "a2a": "A2A (JSON-RPC, v1.0 + v0.3)", "card": "A2A agent card", "rest": "REST API",
+      "authKey": "Bearer key with {scope}", "public": "Public", "restAuth": "Public catalog; key for content and tools",
+      "startHere": "Start here",
+      "s1link": "Create an account", "s1": "you get a free-tier API key immediately.",
+      "s2link": "Connect your coding tool", "s2": "Claude Code, Gemini CLI, Codex, Copilot, Cursor and more.",
+      "s3link": "Request AI access", "s3": "with your own model key or hub credits.",
+      "s4link": "Run your own hub", "s4": "with Docker or Node.js."
+    },
+    "quickstart": {
+      "lead": "The hub is one Node.js service (Express + SQLite) that also serves this website.",
+      "docker": "Docker", "node": "Node.js 22+", "config": "Configuration", "dev": "Development",
+      "after": "Open `http://localhost:8787` and log in as the admin. To hand out AI credits, add a hub model key under **Admin → Model providers**.",
+      "variable": "Variable", "default": "Default", "purpose": "Purpose",
+      "vars": {
+        "port": "HTTP port", "publicUrl": "External URL used in the agent card and setup snippets",
+        "secret": "Signs sessions and encrypts stored model keys. Set it in production and keep it stable",
+        "admin": "Create an admin account on startup", "firstAdmin": "If no admin exists, the first sign-up becomes admin",
+        "db": "Where the SQLite database is stored", "skills": "Folder of SKILL.md skills", "rate": "Requests per minute per key",
+        "cors": "Origins allowed to use dashboard cookies cross-origin", "models": "Default model per provider"
+      },
+      "https": "Put the hub behind HTTPS (e.g. Caddy or nginx) before handing out keys — API keys are bearer tokens."
+    },
+    "access": {
+      "lead": "Every request uses a scoped API key. Free features work right after sign-up; AI features need an admin's approval.",
+      "scopes": "Scopes", "scope": "Scope", "grants": "Grants", "how": "How to get it", "flow": "How it works",
+      "f1": "**Sign up.** Your account is active immediately with the free scopes and a `default` API key, shown once.",
+      "f2": "**Create more keys** with their own subset of scopes and an optional expiry — e.g. a read-only `skills:read` key for CI. Revoke any key at any time.",
+      "f3": "**Request AI access** (`ai:invoke`): bring your own model key (Anthropic, OpenAI-compatible, Gemini — stored encrypted, no credits used), or ask for hub credits.",
+      "f4": "**An admin reviews** the request and approves (optionally changing the credit amount) or denies it.",
+      "f5": "**Add `ai:invoke` to a key.** Keys never gain scopes automatically.",
+      "effective": "Effective permissions of a key = **key scopes ∩ account scopes**. Suspending an account or removing a scope affects all its keys immediately.",
+      "resolution": "Which model key is used",
+      "resolutionBody": "For an AI request the hub uses your own key first. Otherwise it uses the hub's key and spends one credit. If neither is available it returns `402` with instructions."
+    },
+    "clients": {
+      "lead": "Every tool uses the same MCP endpoint with an `Authorization: Bearer` header. Pick your tool:",
+      "pick": "Coding tools", "keyLabel": "Your API key", "keyPlaceholder": "Paste your key to fill the snippets (stays in your browser)",
+      "keyHint": "The key is only used to fill the snippets below.", "myKeys": "Manage my keys", "getKey": "Get a free key",
+      "reference": "Official docs",
+      "formatsChange": "Tool config formats change often. If a snippet doesn't work, check the tool's MCP docs — the URL and header are all it needs.",
+      "agentsTitle": "Autonomous agents (A2A)",
+      "agentsBody": "Agents that speak A2A discover the hub from `{card}` and send messages to `{a2a}` with the same bearer key."
+    },
+    "skills": {
+      "lead": "Skills are folders with a `SKILL.md` — YAML frontmatter (`name`, `description`) and markdown instructions. The hub serves them to every client.",
+      "available": "Available skills", "none": "No skills installed", "ways": "Ways to use a skill",
+      "way": { "prompt": "MCP prompt", "tool": "MCP tools", "resource": "MCP resource", "a2a": "A2A", "rest": "REST", "files": "Local files" },
+      "addOwn": "Add your own", "restart": "Restart the hub to load new skills. No code changes needed."
+    },
+    "mcp": {
+      "lead": "`POST /mcp` — stateless Streamable HTTP transport. Each key only sees the tools its scopes allow.",
+      "tools": "Tools", "tool": "Tool", "description": "Description", "raw": "Raw request", "code": "From code (TypeScript)",
+      "promptsNote": "Prompts: one per skill. Resources: `skill://{name}`."
+    },
+    "a2a": {
+      "lead": "The hub is an Agent2Agent agent: JSON-RPC, protocol v1.0 with v0.3 compatibility.",
+      "endpoints": "Endpoint: `{a2a}` · Discovery: `{card}`",
+      "commands": "Commands",
+      "cmd": { "help": "List commands", "skills": "List or fetch skills", "tools": "Run deterministic tools, or send a data part `{\"tool\",\"args\"}`", "applySkill": "Apply a skill using the AI agent", "ask": "Anything else goes to the AI coding assistant" },
+      "sdk": "Official JS SDK", "hubSdk": "Hub SDK (in progress)",
+      "hubSdkBody": "`packages/sdk` has a thin `HubClient` (REST + A2A) — the starting point for TypeScript and Python SDKs."
+    },
+    "api": {
+      "lead": "Machine endpoints take `Authorization: Bearer aah_…` (or `X-API-Key`). Account endpoints use the dashboard session — API keys can't manage keys or accounts.",
+      "method": "Method", "path": "Path", "notes": "Notes",
+      "rows": {
+        "health": "Liveness check", "info": "Endpoints, scopes and providers", "skills": "Skill catalog (public)", "skill": "Skill content — `skills:read`",
+        "tools": "Tool catalog with JSON Schemas (public)", "runTool": "Run a tool; JSON body = arguments", "ask": "`{prompt, skill?, provider?, model?}` — `ai:invoke`",
+        "signup": "Create an account (optionally request AI or add a model key)", "login": "Dashboard session cookie", "me": "Current user and AI availability",
+        "keys": "List or create scoped API keys", "key": "Change scopes or revoke", "providerKeys": "Your own model keys",
+        "requests": "Request `ai:invoke` or credits", "usage": "Your usage", "admin": "Users, keys, request decisions, providers, usage (admin)"
+      },
+      "errors": "Errors look like `{\"error\":{\"code\",\"message\"}}` with a matching status: 401, 402 (no credits or model key), 403 (scope), 429 (rate limit)."
+    }
+  },
+  "clients": {
+    "kinds": { "cliIde": "CLI · IDE", "desktop": "Desktop app", "cli": "CLI", "ide": "IDE", "vscodeExt": "VS Code extension", "generic": "Any client" },
+    "claude-code": {
+      "s0": "Add the hub as a remote HTTP MCP server. Add `--scope user` for all projects or `--scope project` to share it via `.mcp.json`.",
+      "s1": "Check that it's connected (or run `/mcp` inside Claude Code):",
+      "note": "Hub skills show up as MCP prompts (`/mcp__ai-agent-hub__code-review`). To use them as native Claude Code skills, copy the `skills` folder into `.claude/skills/`."
+    },
+    "claude-desktop": {
+      "s0": "Claude Desktop's config starts local (stdio) servers, so bridge to the hub with `mcp-remote`. Open Settings → Developer → Edit Config:",
+      "s1": "Restart Claude Desktop. The hub tools appear in the tools menu."
+    },
+    "gemini": {
+      "s0": "Add the server to `~/.gemini/settings.json` (or `.gemini/settings.json` in a project). `httpUrl` selects Streamable HTTP:",
+      "s1": "Or use the CLI:",
+      "s2": "Run `/mcp` inside Gemini CLI to see the tools and prompts."
+    },
+    "codex": {
+      "s0": "Add a streamable HTTP server to `~/.codex/config.toml`. The key is read from an environment variable, so it never sits in the file:",
+      "s1": "Export the key in your shell profile, then start Codex:"
+    },
+    "vscode": {
+      "s0": "Create `.vscode/mcp.json` (or run “MCP: Add Server” → HTTP). VS Code asks for the key once and stores it securely:",
+      "s1": "Open Copilot Chat in Agent mode and enable the ai-agent-hub tools from the tools picker."
+    },
+    "copilot-cli": { "s0": "Run `/mcp add` inside Copilot CLI, or edit `~/.copilot/mcp-config.json`:" },
+    "cursor": { "s0": "Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):" },
+    "windsurf": { "s0": "Add to `~/.codeium/windsurf/mcp_config.json`, then refresh the MCP panel:" },
+    "cline": { "s0": "Open the MCP servers panel → Configure, and add:" },
+    "generic": {
+      "name": "Any other MCP client",
+      "s0": "Any client that supports Streamable HTTP needs only the URL and a header:",
+      "s1": "Clients that only support stdio can bridge with `mcp-remote`:",
+      "s2": "Quick test with the MCP Inspector:"
+    }
+  }
+}

@@ -19,7 +19,7 @@
     "dev": "npm run build -w @hub/core && npm run dev -w @hub/server",
     "dev:web": "npm run dev -w @hub/web",
     "start": "npm run start -w @hub/server",
-    "test": "npm run build -w @hub/core && npm test -w @hub/core && npm test -w @hub/server",
+    "test": "npm run check:i18n -w @hub/web && npm run build -w @hub/core && npm test -w @hub/core && npm test -w @hub/server",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

@@ -32,7 +32,6 @@ export const SCOPE_INFO: Record<Scope, { label: string; desc: string; free: bool
 };
 export const PROVIDERS = ["anthropic", "openai", "gemini"] as const;
 export type Provider = (typeof PROVIDERS)[number];
-export const PROVIDER_LABEL: Record<Provider, string> = { anthropic: "Anthropic", openai: "OpenAI (or compatible)", gemini: "Google Gemini" };
 
 export interface User {
   id: string;

@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { api, PROVIDERS, PROVIDER_LABEL, type Provider } from "../api";
+import { api, PROVIDERS, type Provider } from "../api";
 import { useAuth } from "../auth";
-import { Callout, CodeBlock, ErrorText } from "../components/ui";
+import { useT } from "../i18n";
+import { Button, Callout, Field, SecretReveal } from "../components/ui";
 
 export function Login() {
   const { user, refresh } = useAuth();
   const nav = useNavigate();
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -28,52 +30,53 @@ export function Login() {
   };
   return (
     <div className="auth">
-      <form className="card form" onSubmit={submit}>
-        <h1>Log in</h1>
-        <label className="field">
-          <span>Email</span>
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-        </label>
-        <label className="field">
-          <span>Password</span>
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
-        </label>
-        <ErrorText error={error} />
-        <button className="btn" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
-        <p className="muted">No account? <Link to="/signup">Sign up</Link></p>
+      <form className="card form-grid" onSubmit={submit} noValidate={false}>
+        <div>
+          <h1>{t("auth.loginTitle")}</h1>
+          <p className="muted">{t("auth.loginLead")}</p>
+        </div>
+        <Field label={t("auth.email")}>
+          <input className="input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoFocus />
+        </Field>
+        <Field label={t("auth.password")} error={error}>
+          <input className="input" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" aria-invalid={!!error} />
+        </Field>
+        <Button variant="primary" size="lg" loading={busy} type="submit">{t("auth.loginButton")}</Button>
+        <p className="muted small" style={{ margin: 0 }}>{t("auth.noAccount")} <Link to="/signup">{t("auth.signupLink")}</Link></p>
       </form>
     </div>
   );
 }
 
+type AiChoice = "none" | "byok" | "credits";
+
 export function Signup() {
   const { refresh } = useAuth();
   const nav = useNavigate();
+  const t = useT();
   const [form, setForm] = useState({ email: "", password: "", name: "" });
-  const [ai, setAi] = useState<"none" | "byok" | "credits">("none");
+  const [ai, setAi] = useState<AiChoice>("none");
   const [provider, setProvider] = useState<Provider>("anthropic");
   const [providerKey, setProviderKey] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
   const [credits, setCredits] = useState(100);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<{ secret: string; admin: boolean } | null>(null);
+  const pwShort = touched && form.password.length > 0 && form.password.length < 8;
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    setTouched(true);
+    if (form.password.length < 8) return;
     setBusy(true);
     setError(null);
     try {
       const body: Record<string, unknown> = { ...form };
-      if (ai === "byok") {
-        body.requestAi = true;
-        body.reason = reason;
-        body.providerKey = { provider, apiKey: providerKey, ...(baseUrl ? { baseUrl } : {}) };
-      } else if (ai === "credits") {
-        body.requestCredits = credits;
-        body.reason = reason;
-      }
+      if (ai === "byok") Object.assign(body, { requestAi: true, reason, providerKey: { provider, apiKey: providerKey, ...(baseUrl ? { baseUrl } : {}) } });
+      else if (ai === "credits") Object.assign(body, { requestCredits: credits, reason });
       const res = await api<{ apiKey: { secret: string }; user: { role: string } }>("/api/auth/signup", { body });
       setCreated({ secret: res.apiKey.secret, admin: res.user.role === "admin" });
       await refresh();
@@ -87,81 +90,92 @@ export function Signup() {
   if (created) {
     return (
       <div className="auth">
-        <div className="card form">
-          <h1>You're in</h1>
-          {created.admin && <Callout kind="ok">You are the first user, so this account is the hub admin.</Callout>}
-          <p>Your free-tier API key — copy it now, it won't be shown again:</p>
-          <CodeBlock code={created.secret} title="API key" />
-          {ai !== "none" && !created.admin && <Callout>Your AI access request is waiting for an admin. You'll see its status on your dashboard.</Callout>}
-          <div className="row">
-            <button className="btn" onClick={() => nav("/docs/clients")}>Connect a tool</button>
-            <button className="btn-ghost" onClick={() => nav("/dashboard")}>Go to dashboard</button>
+        <div className="card form-grid">
+          <div>
+            <h1>{t("auth.doneTitle")}</h1>
+            <p className="muted">{t("auth.doneLead")}</p>
+          </div>
+          {created.admin && <Callout kind="ok">{t("auth.firstAdmin")}</Callout>}
+          <SecretReveal secret={created.secret} />
+          <p className="field-hint" style={{ margin: 0 }}>{t("keys.shownOnce")}</p>
+          {ai !== "none" && !created.admin && <Callout>{t("auth.requestPending")}</Callout>}
+          <div className="form-row">
+            <Button variant="primary" onClick={() => nav("/docs/clients")}>{t("auth.connectTool")}</Button>
+            <Button onClick={() => nav("/dashboard")}>{t("auth.goDashboard")}</Button>
           </div>
         </div>
       </div>
     );
   }
 
+  const options: { value: AiChoice; title: string; body: string }[] = [
+    { value: "none", title: t("auth.ai.none.title"), body: t("auth.ai.none.body") },
+    { value: "byok", title: t("auth.ai.byok.title"), body: t("auth.ai.byok.body") },
+    { value: "credits", title: t("auth.ai.credits.title"), body: t("auth.ai.credits.body") },
+  ];
+
   return (
     <div className="auth">
-      <form className="card form" onSubmit={submit}>
-        <h1>Create your account</h1>
-        <p className="muted">Skills, MCP tools and A2A commands are free. AI features need admin approval.</p>
-        <label className="field">
-          <span>Name</span>
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
-        </label>
-        <label className="field">
-          <span>Email</span>
-          <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
-        </label>
-        <label className="field">
-          <span>Password (min 8 characters)</span>
-          <input type="password" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
-        </label>
+      <form className="card form-grid" onSubmit={submit}>
+        <div>
+          <h1>{t("auth.signupTitle")}</h1>
+          <p className="muted">{t("auth.signupLead")}</p>
+        </div>
+        <Field label={t("auth.name")} hint={t("common.optional")}>
+          <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
+        </Field>
+        <Field label={t("auth.email")}>
+          <input className="input" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />
+        </Field>
+        <Field label={t("auth.password")} hint={t("auth.passwordHint")} error={pwShort ? t("auth.passwordShort") : null}>
+          <input className="input" type="password" required value={form.password} aria-invalid={pwShort} onBlur={() => setTouched(true)} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
+        </Field>
 
-        <fieldset className="field">
-          <legend>AI agent access (optional)</legend>
-          <label className="radio"><input type="radio" checked={ai === "none"} onChange={() => setAi("none")} /> Not now — free features only</label>
-          <label className="radio"><input type="radio" checked={ai === "byok"} onChange={() => setAi("byok")} /> I have my own model API key</label>
-          <label className="radio"><input type="radio" checked={ai === "credits"} onChange={() => setAi("credits")} /> I don't have a key — request hub AI credits</label>
-        </fieldset>
+        <div className="field">
+          <span className="field-label">{t("auth.aiTitle")}</span>
+          <div className="option-cards" role="radiogroup" aria-label={t("auth.aiTitle")}>
+            {options.map((o) => (
+              <button key={o.value} type="button" role="radio" aria-checked={ai === o.value} className="option-card" onClick={() => setAi(o.value)}>
+                <span className="radio-dot" />
+                <span>
+                  <b>{o.title}</b>
+                  <span>{o.body}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
 
         {ai === "byok" && (
           <>
-            <label className="field">
-              <span>Provider</span>
-              <select value={provider} onChange={(e) => setProvider(e.target.value as Provider)}>
-                {PROVIDERS.map((p) => <option key={p} value={p}>{PROVIDER_LABEL[p]}</option>)}
+            <Field label={t("providers.provider")}>
+              <select className="input" value={provider} onChange={(e) => setProvider(e.target.value as Provider)}>
+                {PROVIDERS.map((p) => <option key={p} value={p}>{t(`providers.names.${p}`)}</option>)}
               </select>
-            </label>
-            <label className="field">
-              <span>API key (stored encrypted; only used for your requests)</span>
-              <input type="password" required value={providerKey} onChange={(e) => setProviderKey(e.target.value)} autoComplete="off" />
-            </label>
+            </Field>
+            <Field label={t("providers.apiKey")} hint={t("providers.storedEncrypted")}>
+              <input className="input" type="password" required value={providerKey} onChange={(e) => setProviderKey(e.target.value)} autoComplete="off" />
+            </Field>
             {provider === "openai" && (
-              <label className="field">
-                <span>Base URL (optional, for OpenAI-compatible APIs)</span>
-                <input type="url" placeholder="https://openrouter.ai/api/v1" value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
-              </label>
+              <Field label={t("providers.baseUrl")} hint={t("providers.baseUrlHint")}>
+                <input className="input" type="url" placeholder="https://openrouter.ai/api/v1" value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
+              </Field>
             )}
           </>
         )}
         {ai === "credits" && (
-          <label className="field">
-            <span>Credits requested (1 credit = 1 AI request)</span>
-            <input type="number" min={1} max={100000} value={credits} onChange={(e) => setCredits(Number(e.target.value))} />
-          </label>
+          <Field label={t("auth.creditsRequested")} hint={t("common.creditExplain")}>
+            <input className="input" type="number" min={1} max={100000} value={credits} onChange={(e) => setCredits(Number(e.target.value))} />
+          </Field>
         )}
         {ai !== "none" && (
-          <label className="field">
-            <span>What will you use it for? (helps the admin decide)</span>
-            <textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
-          </label>
+          <Field label={t("auth.reason")} hint={t("auth.reasonHint")}>
+            <textarea className="input" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+          </Field>
         )}
-        <ErrorText error={error} />
-        <button className="btn" disabled={busy}>{busy ? "Creating…" : "Create account"}</button>
-        <p className="muted">Already have an account? <Link to="/login">Log in</Link></p>
+        {error && <Callout kind="warn">{error}</Callout>}
+        <Button variant="primary" size="lg" loading={busy} type="submit">{t("auth.signupButton")}</Button>
+        <p className="muted small" style={{ margin: 0 }}>{t("auth.haveAccount")} <Link to="/login">{t("auth.loginLink")}</Link></p>
       </form>
     </div>
   );

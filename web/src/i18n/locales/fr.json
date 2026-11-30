@@ -1,0 +1,241 @@
+{
+  "common": {
+    "cancel": "Annuler", "close": "Fermer", "confirm": "Confirmer", "copy": "Copier", "copied": "Copié", "copyFailed": "Impossible de copier dans le presse-papiers",
+    "creditExplain": "1 crédit = 1 requête IA", "go": "Commencer", "hide": "Masquer", "show": "Afficher", "loadFailed": "Chargement impossible", "none": "Aucun",
+    "notFound": "Page introuvable", "optional": "Facultatif", "remove": "Supprimer", "removed": "Supprimé", "save": "Enregistrer", "saved": "Enregistré"
+  },
+  "nav": {
+    "docs": "Docs", "connect": "Connecter", "skills": "Skills", "dashboard": "Tableau de bord", "admin": "Admin", "login": "Se connecter", "logout": "Se déconnecter",
+    "getKey": "Obtenir une clé API", "menu": "Menu", "main": "Principal", "skip": "Aller au contenu"
+  },
+  "footer": { "tagline": "ai-agent-hub · MCP + A2A + Skills auto-hébergé", "apiInfo": "Infos API", "agentCard": "Agent card" },
+  "theme": {
+    "title": "Apparence", "mode": "Mode", "system": "Système", "light": "Clair", "dark": "Sombre", "accent": "Couleur d'accent",
+    "accents": { "teal": "Sarcelle", "blue": "Bleu", "green": "Vert", "amber": "Ambre", "rose": "Rose", "graphite": "Graphite", "violet": "Violet" }
+  },
+  "language": { "title": "Langue", "search": "Rechercher une langue" },
+  "roles": { "admin": "Admin", "user": "Utilisateur" },
+  "status": { "active": "Active", "pending": "En attente", "approved": "Approuvée", "denied": "Refusée", "revoked": "Révoquée", "suspended": "Suspendu", "expired": "Expirée" },
+  "scopes": {
+    "skills:read": { "desc": "Lire le catalogue de skills et leurs instructions (prompts/ressources MCP, REST, A2A)" },
+    "tools:basic": { "desc": "Outils déterministes (regex, JSON, hash, semver…) et accès à /mcp" },
+    "a2a:basic": { "desc": "Dialoguer avec l'agent du hub via A2A (commandes skills et outils)" },
+    "ai:invoke": { "desc": "Fonctions IA (ask_agent, texte libre A2A). Nécessite l'approbation d'un admin" },
+    "automatic": "Automatique", "approval": "Approbation admin", "free": "Gratuit", "notHeld": "Pas encore accordé à votre compte"
+  },
+  "providers": {
+    "names": { "anthropic": "Anthropic", "openai": "OpenAI (ou compatible)", "gemini": "Google Gemini" },
+    "short": { "anthropic": "Anthropic", "openai": "OpenAI", "gemini": "Gemini" },
+    "provider": "Fournisseur", "apiKey": "Clé API", "model": "Modèle", "default": "par défaut", "modelHint": "Laisser vide pour utiliser le modèle par défaut du hub",
+    "baseUrl": "URL de base", "baseUrlHint": "Facultatif — pour les API compatibles OpenAI comme OpenRouter ou Ollama",
+    "storedEncrypted": "Stockée chiffrée et utilisée uniquement pour vos requêtes. Elle ne peut plus être affichée.",
+    "byokTitle": "Vos clés de modèle", "byokDesc": "Apportez votre clé : les requêtes IA l'utilisent en priorité, sans dépenser de crédits du hub.",
+    "notSet": "Non définie", "add": "Ajouter une clé", "replace": "Remplacer",
+    "removeTitle": "Supprimer la clé {provider} ?", "removeBody": "Les requêtes IA utiliseront les crédits du hub, si vous en avez."
+  },
+  "home": {
+    "title": "Un hub pour tous vos agents de code.",
+    "lead": "Donnez à Claude Code, Gemini CLI, Codex, Copilot, Cursor et à vos propres agents les mêmes skills et outils, via des endpoints MCP et A2A standard, avec des clés que vous contrôlez.",
+    "ctaPrimary": "Obtenir une clé API gratuite", "ctaSecondary": "Connecter un outil", "codeTitle": "Claude Code, en une commande", "featuresLabel": "Fonctionnalités",
+    "features": {
+      "skills": { "title": "Skills réutilisables", "body": "Revue de code, messages de commit, tests, débogage, refactorisation, documentation et revue de sécurité sous forme de fichiers `SKILL.md` que tout client peut charger.", "link": "Parcourir les skills" },
+      "mcp": { "title": "Outils MCP", "body": "Les outils déterministes dont les agents ont sans cesse besoin : regex, JSON, hachage, JWT, semver, lint de commits et diffs. Aucun modèle requis.", "link": "Voir les outils" },
+      "a2a": { "title": "Agent A2A", "body": "Un endpoint Agent2Agent avec une agent card publique, pour que d'autres agents découvrent et appellent le hub.", "link": "Guide A2A" }
+    },
+    "flowTitle": "Fonctionnement de l'accès",
+    "flow": {
+      "signup": { "title": "Inscrivez-vous", "body": "Fonctions gratuites et une clé, immédiatement." },
+      "keys": { "title": "Limitez vos clés", "body": "Des clés distinctes, des droits distincts." },
+      "request": { "title": "Demandez l'IA", "body": "Apportez une clé de modèle ou demandez des crédits." },
+      "approve": { "title": "Un admin approuve", "body": "Les admins décident qui accède à l'IA." }
+    },
+    "flowLink": "En savoir plus sur l'accès"
+  },
+  "auth": {
+    "loginTitle": "Bon retour", "loginLead": "Connectez-vous pour gérer vos clés et accès.", "loginButton": "Se connecter",
+    "noAccount": "Pas encore de compte ?", "signupLink": "Créez-en un", "haveAccount": "Déjà un compte ?", "loginLink": "Se connecter",
+    "signupTitle": "Créer votre compte", "signupLead": "Skills, outils MCP et commandes A2A sont gratuits. L'IA nécessite l'approbation d'un admin.",
+    "name": "Nom", "email": "E-mail", "password": "Mot de passe", "passwordHint": "Au moins 8 caractères", "passwordShort": "Le mot de passe doit contenir au moins 8 caractères",
+    "aiTitle": "Accès à l'agent IA",
+    "ai": {
+      "none": { "title": "Pas maintenant", "body": "Fonctions gratuites uniquement. Vous pourrez demander l'IA plus tard." },
+      "byok": { "title": "J'ai une clé API de modèle", "body": "Utilisez votre clé Anthropic, OpenAI ou Gemini. Un admin active l'IA." },
+      "credits": { "title": "Demander des crédits du hub", "body": "Pas de clé ? Demandez des crédits payés par la clé du hub." }
+    },
+    "creditsRequested": "Crédits demandés", "reason": "Pour quel usage ?", "reasonHint": "Aide l'admin à décider",
+    "signupButton": "Créer le compte", "doneTitle": "C'est prêt", "doneLead": "Voici votre clé API gratuite.",
+    "firstAdmin": "Vous êtes le premier utilisateur : ce compte est l'admin du hub.", "requestPending": "Votre demande d'IA attend un admin. Suivez-la dans votre tableau de bord.",
+    "connectTool": "Connecter un outil", "goDashboard": "Aller au tableau de bord"
+  },
+  "dash": {
+    "nav": { "overview": "Vue d'ensemble", "keys": "Clés API", "ai": "Accès IA", "usage": "Utilisation" },
+    "welcome": "Bonjour, {name}",
+    "stats": { "keys": "Clés actives", "active": "peuvent appeler le hub", "access": "Accès", "aiOn": "IA activée", "free": "Offre gratuite", "scopes": "{n} droits sur 4", "credits": "Crédits IA", "ownKeys": "Clés de modèle perso" },
+    "checklist": {
+      "title": "Bien démarrer", "progress": "{done} sur {total} terminées",
+      "createKey": { "title": "Créer une clé API", "body": "Une clé par outil ou machine facilite la révocation." },
+      "connect": { "title": "Connecter un outil", "body": "Ajoutez l'endpoint MCP du hub à Claude Code, Codex, Gemini CLI, Copilot…" },
+      "requestAi": { "title": "Obtenir l'accès IA", "body": "Ajoutez votre clé de modèle ou demandez des crédits ; un admin approuve." },
+      "aiKey": { "title": "Utiliser l'IA avec une clé", "body": "Ajoutez le droit ai:invoke à l'une de vos clés." }
+    }
+  },
+  "keys": {
+    "lead": "Donnez à chaque outil ou machine sa propre clé, limitée aux droits nécessaires.", "new": "Nouvelle clé", "newDesc": "Le secret n'est affiché qu'une fois après la création.",
+    "create": "Créer la clé", "name": "Nom", "nameHint": "Un nom reconnaissable, par ex. l'outil et la machine", "scopes": "Droits",
+    "expires": "Expiration", "never": "Jamais", "days": "{n} jours", "lastUsed": "Dernière utilisation", "status": "Statut",
+    "aiLocked": "ai:invoke est débloqué après approbation d'un admin.", "requestAi": "Demander l'accès IA",
+    "createdTitle": "Votre nouvelle clé API", "shownOnce": "Copiez-la maintenant : vous ne pourrez plus la voir.", "copiedIt": "Je l'ai copiée",
+    "editScopes": "Modifier les droits", "editTitle": "Droits de « {name} »", "editDesc": "Les modifications s'appliquent immédiatement aux clients qui utilisent cette clé.",
+    "revoke": "Révoquer", "revokeTitle": "Révoquer « {name} » ?", "revokeBody": "Les outils qui utilisent cette clé cesseront immédiatement de fonctionner. Action irréversible.", "revoked": "Clé révoquée",
+    "emptyTitle": "Aucune clé API", "emptyBody": "Créez une clé pour connecter votre premier outil.",
+    "effective": "Une clé ne peut utiliser que les droits de votre compte : accès effectif = **droits de la clé ∩ droits du compte**."
+  },
+  "ai": {
+    "lead": "Utilisez l'agent IA du hub depuis MCP (`ask_agent`), A2A ou REST.", "enabled": "IA activée", "pending": "Demande en attente", "notEnabled": "Non activée",
+    "enabledHint": "L'IA est approuvée pour votre compte. Ajoutez `ai:invoke` à une clé pour l'utiliser depuis vos outils.",
+    "requestTitle": "Demander l'accès", "requestDesc": "Choisissez comment payer l'usage du modèle. Un admin examine chaque demande.",
+    "requestMoreDesc": "Besoin de plus de crédits du hub ? Demandez une recharge.",
+    "kinds": {
+      "scope": { "title": "Activer l'IA avec ma propre clé", "body": "Ajoutez votre clé ci-dessous ; les requêtes l'utilisent sans dépenser de crédits." },
+      "credits": { "title": "Demander des crédits du hub", "body": "Si vous n'avez pas de clé. Chaque requête utilise un crédit." }
+    },
+    "credits": "Crédits", "send": "Envoyer la demande", "requestSent": "Demande envoyée : un admin va l'examiner",
+    "requested": "Demandée le", "what": "Demande", "note": "Note", "nCredits": "{n} crédits"
+  },
+  "usage": {
+    "lead": "Appels effectués avec vos clés via MCP, A2A et REST.", "calls": "Appels", "tokens": "Tokens du modèle", "credits": "Crédits utilisés",
+    "byAction": "Par action", "recent": "Activité récente", "channel": "Canal", "action": "Action", "ok": "OK", "failed": "Échec",
+    "emptyTitle": "Aucune activité", "emptyBody": "Connectez un outil avec l'une de vos clés et les appels apparaîtront ici."
+  },
+  "admin": {
+    "only": "Cette page est réservée aux admins.",
+    "nav": { "requests": "Demandes", "users": "Utilisateurs", "providers": "Fournisseurs de modèles" },
+    "requestsLead": "Examinez les demandes d'accès IA et de crédits.",
+    "stats": { "pending": "En attente", "users": "Utilisateurs", "hubKeys": "Clés de modèle du hub", "hubKeysHint": "financent les crédits", "creditsSpent": "{n} crédits dépensés" },
+    "noHubKey": "Aucune clé de modèle du hub n'est configurée : les crédits accordés ne sont pas encore utilisables. Ajoutez-en une dans Fournisseurs de modèles.",
+    "noPendingTitle": "Tout est à jour", "noPendingBody": "Les nouvelles demandes d'IA et de crédits apparaîtront ici.",
+    "wants": "demande", "wantsCredits": "demande {n} crédits", "notePlaceholder": "Note (facultatif)", "approve": "Approuver", "deny": "Refuser",
+    "approved": "Approuvé : {email}", "denied": "Refusé : {email}",
+    "usersLead": "Cliquez sur un utilisateur pour modifier son rôle, son statut, ses droits ou ses crédits.", "searchUsers": "Rechercher par e-mail ou nom",
+    "userCount": { "one": "{count} utilisateur", "other": "{count} utilisateurs" },
+    "noUsers": "Aucun utilisateur ne correspond", "user": "Utilisateur", "role": "Rôle", "joined": "Inscrit le {date}", "ownKeys": "clés perso",
+    "accountScopes": "Droits du compte", "selfNote": "Vous ne pouvez pas modifier votre propre rôle ou statut.",
+    "providersLead": "Clés utilisées par le hub pour les utilisateurs disposant de crédits IA. Ceux qui ont leur propre clé l'utilisent."
+  },
+  "docs": {
+    "groups": { "start": "Démarrer", "connect": "Connecter", "reference": "Référence" },
+    "nav": { "overview": "Vue d'ensemble", "quickstart": "Auto-hébergement", "access": "Comptes et accès", "clients": "Connecter vos outils", "skills": "Skills", "mcp": "Endpoint MCP", "a2a": "Endpoint A2A", "api": "API REST" },
+    "previous": "Précédent", "next": "Suivant", "pager": "Pagination", "onThisPage": "Sur cette page",
+    "overview": {
+      "lead": "ai-agent-hub est un serveur auto-hébergé qui fournit aux outils et agents de code des **skills réutilisables**, des **outils via MCP** et un **agent A2A**, avec des clés API par utilisateur et un accès IA approuvé par un admin.",
+      "endpoint": "Endpoint", "auth": "Authentification", "mcp": "MCP (Streamable HTTP)", "a2a": "A2A (JSON-RPC, v1.0 + v0.3)", "card": "Agent card A2A", "rest": "API REST",
+      "authKey": "Clé Bearer avec {scope}", "public": "Public", "restAuth": "Catalogue public ; clé pour le contenu et les outils",
+      "startHere": "Commencer ici",
+      "s1link": "Créez un compte", "s1": "vous recevez immédiatement une clé API gratuite.",
+      "s2link": "Connectez votre outil", "s2": "Claude Code, Gemini CLI, Codex, Copilot, Cursor et plus.",
+      "s3link": "Demandez l'accès IA", "s3": "avec votre propre clé de modèle ou des crédits du hub.",
+      "s4link": "Hébergez votre hub", "s4": "avec Docker ou Node.js."
+    },
+    "quickstart": {
+      "lead": "Le hub est un seul service Node.js (Express + SQLite) qui sert aussi ce site web.",
+      "docker": "Docker", "node": "Node.js 22+", "config": "Configuration", "dev": "Développement",
+      "after": "Ouvrez `http://localhost:8787` et connectez-vous en admin. Pour distribuer des crédits IA, ajoutez une clé de modèle dans **Admin → Fournisseurs de modèles**.",
+      "variable": "Variable", "default": "Défaut", "purpose": "Rôle",
+      "vars": {
+        "port": "Port HTTP", "publicUrl": "URL externe utilisée dans l'agent card et les exemples de configuration",
+        "secret": "Signe les sessions et chiffre les clés stockées. À définir en production et à ne pas changer",
+        "admin": "Crée un compte admin au démarrage", "firstAdmin": "S'il n'y a pas d'admin, le premier inscrit le devient",
+        "db": "Emplacement de la base SQLite", "skills": "Dossier des skills SKILL.md", "rate": "Requêtes par minute et par clé",
+        "cors": "Origines autorisées à utiliser les cookies du tableau de bord", "models": "Modèle par défaut par fournisseur"
+      },
+      "https": "Placez le hub derrière HTTPS (Caddy ou nginx, par exemple) avant de distribuer des clés : les clés API sont des jetons bearer."
+    },
+    "access": {
+      "lead": "Chaque requête utilise une clé API avec des droits. Les fonctions gratuites marchent dès l'inscription ; l'IA nécessite l'approbation d'un admin.",
+      "scopes": "Droits", "scope": "Droit", "grants": "Accorde", "how": "Comment l'obtenir", "flow": "Fonctionnement",
+      "f1": "**Inscrivez-vous.** Votre compte est actif avec les droits gratuits et une clé API `default`, affichée une seule fois.",
+      "f2": "**Créez d'autres clés** avec leur propre sous-ensemble de droits et une expiration facultative, par ex. une clé en lecture seule `skills:read` pour la CI. Révocables à tout moment.",
+      "f3": "**Demandez l'accès IA** (`ai:invoke`) : apportez votre clé de modèle (Anthropic, compatible OpenAI, Gemini — stockée chiffrée, sans crédits) ou demandez des crédits du hub.",
+      "f4": "**Un admin examine** la demande et l'approuve (en ajustant éventuellement les crédits) ou la refuse.",
+      "f5": "**Ajoutez `ai:invoke` à une clé.** Les clés n'obtiennent jamais de droits automatiquement.",
+      "effective": "Droits effectifs d'une clé = **droits de la clé ∩ droits du compte**. Suspendre un compte ou lui retirer un droit affecte immédiatement toutes ses clés.",
+      "resolution": "Quelle clé de modèle est utilisée",
+      "resolutionBody": "Pour une requête IA, le hub utilise d'abord votre propre clé. Sinon, il utilise la clé du hub et dépense un crédit. À défaut, il renvoie `402` avec des instructions."
+    },
+    "clients": {
+      "lead": "Tous les outils utilisent le même endpoint MCP avec un en-tête `Authorization: Bearer`. Choisissez le vôtre :",
+      "pick": "Outils de code", "keyLabel": "Votre clé API", "keyPlaceholder": "Collez votre clé pour remplir les exemples (reste dans votre navigateur)",
+      "keyHint": "La clé sert uniquement à remplir les exemples ci-dessous.", "myKeys": "Gérer mes clés", "getKey": "Obtenir une clé gratuite",
+      "reference": "Documentation officielle",
+      "formatsChange": "Les formats de configuration changent souvent. Si un exemple ne marche pas, consultez la doc MCP de l'outil : l'URL et l'en-tête suffisent.",
+      "agentsTitle": "Agents autonomes (A2A)",
+      "agentsBody": "Les agents compatibles A2A découvrent le hub via `{card}` et envoient des messages à `{a2a}` avec la même clé bearer."
+    },
+    "skills": {
+      "lead": "Les skills sont des dossiers contenant un `SKILL.md` : un frontmatter YAML (`name`, `description`) et des instructions en markdown. Le hub les sert à tous les clients.",
+      "available": "Skills disponibles", "none": "Aucune skill installée", "ways": "Façons d'utiliser une skill",
+      "way": { "prompt": "Prompt MCP", "tool": "Outils MCP", "resource": "Ressource MCP", "a2a": "A2A", "rest": "REST", "files": "Fichiers locaux" },
+      "addOwn": "Ajouter les vôtres", "restart": "Redémarrez le hub pour charger les nouvelles skills. Aucun code à modifier."
+    },
+    "mcp": {
+      "lead": "`POST /mcp` — transport Streamable HTTP sans état. Chaque clé ne voit que les outils autorisés par ses droits.",
+      "tools": "Outils", "tool": "Outil", "description": "Description", "raw": "Requête brute", "code": "Depuis le code (TypeScript)",
+      "promptsNote": "Prompts : un par skill. Ressources : `skill://{name}`."
+    },
+    "a2a": {
+      "lead": "Le hub est un agent Agent2Agent : JSON-RPC, protocole v1.0 compatible v0.3.",
+      "endpoints": "Endpoint : `{a2a}` · Découverte : `{card}`",
+      "commands": "Commandes",
+      "cmd": { "help": "Liste les commandes", "skills": "Liste ou récupère des skills", "tools": "Exécute des outils déterministes, ou envoyez une partie data `{\"tool\",\"args\"}`", "applySkill": "Applique une skill avec l'agent IA", "ask": "Tout le reste va à l'assistant IA" },
+      "sdk": "SDK JS officiel", "hubSdk": "SDK du hub (en cours)",
+      "hubSdkBody": "`packages/sdk` fournit un `HubClient` léger (REST + A2A), base des futurs SDK TypeScript et Python."
+    },
+    "api": {
+      "lead": "Les endpoints machine acceptent `Authorization: Bearer aah_…` (ou `X-API-Key`). Ceux du compte utilisent la session du tableau de bord : une clé API ne peut pas gérer les clés ni les comptes.",
+      "method": "Méthode", "path": "Chemin", "notes": "Notes",
+      "rows": {
+        "health": "Vérification d'état", "info": "Endpoints, droits et fournisseurs", "skills": "Catalogue de skills (public)", "skill": "Contenu d'une skill — `skills:read`",
+        "tools": "Catalogue d'outils avec JSON Schema (public)", "runTool": "Exécute un outil ; corps JSON = arguments", "ask": "`{prompt, skill?, provider?, model?}` — `ai:invoke`",
+        "signup": "Crée un compte (demande d'IA ou clé de modèle en option)", "login": "Cookie de session du tableau de bord", "me": "Utilisateur courant et disponibilité de l'IA",
+        "keys": "Liste ou crée des clés API", "key": "Modifie les droits ou révoque", "providerKeys": "Vos propres clés de modèle",
+        "requests": "Demande `ai:invoke` ou des crédits", "usage": "Votre utilisation", "admin": "Utilisateurs, clés, décisions, fournisseurs, utilisation (admin)"
+      },
+      "errors": "Les erreurs ont la forme `{\"error\":{\"code\",\"message\"}}` avec le statut correspondant : 401, 402 (ni crédits ni clé de modèle), 403 (droit), 429 (limite de débit)."
+    }
+  },
+  "clients": {
+    "kinds": { "cliIde": "CLI · IDE", "desktop": "Application de bureau", "cli": "CLI", "ide": "IDE", "vscodeExt": "Extension VS Code", "generic": "Tout client" },
+    "claude-code": {
+      "s0": "Ajoutez le hub comme serveur MCP HTTP distant. Ajoutez `--scope user` pour tous les projets ou `--scope project` pour le partager via `.mcp.json`.",
+      "s1": "Vérifiez la connexion (ou lancez `/mcp` dans Claude Code) :",
+      "note": "Les skills du hub apparaissent comme prompts MCP (`/mcp__ai-agent-hub__code-review`). Pour les utiliser comme skills natives de Claude Code, copiez le dossier `skills` dans `.claude/skills/`."
+    },
+    "claude-desktop": {
+      "s0": "La configuration de Claude Desktop lance des serveurs locaux (stdio) : passez par `mcp-remote` pour joindre le hub. Ouvrez Réglages → Développeur → Modifier la config :",
+      "s1": "Redémarrez Claude Desktop. Les outils du hub apparaissent dans le menu des outils."
+    },
+    "gemini": {
+      "s0": "Ajoutez le serveur à `~/.gemini/settings.json` (ou `.gemini/settings.json` dans un projet). `httpUrl` sélectionne Streamable HTTP :",
+      "s1": "Ou via la CLI :",
+      "s2": "Lancez `/mcp` dans Gemini CLI pour voir les outils et prompts."
+    },
+    "codex": {
+      "s0": "Ajoutez un serveur HTTP dans `~/.codex/config.toml`. La clé est lue depuis une variable d'environnement, elle n'est donc jamais dans le fichier :",
+      "s1": "Exportez la clé dans le profil de votre shell, puis lancez Codex :"
+    },
+    "vscode": {
+      "s0": "Créez `.vscode/mcp.json` (ou lancez « MCP: Add Server » → HTTP). VS Code demande la clé une fois et la stocke de façon sécurisée :",
+      "s1": "Ouvrez Copilot Chat en mode Agent et activez les outils ai-agent-hub dans le sélecteur d'outils."
+    },
+    "copilot-cli": { "s0": "Lancez `/mcp add` dans Copilot CLI, ou modifiez `~/.copilot/mcp-config.json` :" },
+    "cursor": { "s0": "Ajoutez à `.cursor/mcp.json` (projet) ou `~/.cursor/mcp.json` (global) :" },
+    "windsurf": { "s0": "Ajoutez à `~/.codeium/windsurf/mcp_config.json`, puis actualisez le panneau MCP :" },
+    "cline": { "s0": "Ouvrez le panneau des serveurs MCP → Configure, puis ajoutez :" },
+    "generic": {
+      "name": "Autre client MCP",
+      "s0": "Tout client compatible Streamable HTTP n'a besoin que de l'URL et d'un en-tête :",
+      "s1": "Les clients limités à stdio peuvent passer par `mcp-remote` :",
+      "s2": "Test rapide avec MCP Inspector :"
+    }
+  }
+}

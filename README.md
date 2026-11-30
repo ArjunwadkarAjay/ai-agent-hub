@@ -55,6 +55,13 @@ Each user can create many keys with different scope subsets and expiries. A key'
 AI requests use the user's own provider key first (no credits), then the hub's provider key (1 credit per request).
 See [docs/access-control.md](docs/access-control.md).
 
+## Web app: themes and languages
+
+- **Themes**: light / dark / system and seven accent colors (teal by default), picked from the palette icon in the top bar and remembered per browser. Operators can set a different default with `VITE_DEFAULT_ACCENT` (`teal`, `blue`, `green`, `amber`, `rose`, `graphite`, `violet`) at build time.
+- **Languages**: English, 简体中文, हिन्दी, Español, Français, العربية (right-to-left), বাংলা, Português (Brasil), Русский, 日本語, Deutsch. The site follows the browser language and can be switched from the language menu. Code, commands, scope names and skill content stay in English.
+- Strings live in `web/src/i18n/locales/<code>.json`. `npm run check:i18n -w @hub/web` (part of `npm test`) checks that every language has every key with the same `{placeholders}` and inline code. The non-English translations were machine-drafted and should get a native-speaker review.
+- To add a language: copy `en.json` to `<code>.json`, translate it, and add the code to `LOCALES` in `web/src/i18n/index.tsx`.
+
 ## Development
 
 ```bash
