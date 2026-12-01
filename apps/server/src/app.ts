@@ -19,24 +19,30 @@ import { a2aHandlers, AGENT_CARD_PATH } from "./a2a.js";
 
 export const VERSION = "0.1.0";
 
-export function createContext(overrides: Partial<HubConfig> = {}): HubContext {
+export async function createContext(overrides: Partial<HubConfig> = {}): Promise<HubContext> {
   const config = loadConfig(overrides);
-  const db = openDb(config.dbPath);
+  const db = await openDb({ databaseUrl: config.databaseUrl, sqlitePath: config.dbPath });
   const store = new HubStore(db, config.secret);
   const skills = new SkillRegistry(config.skillsDir);
   const ctx: HubContext = { config, store, skills, sessions: new Sessions(config.secret), ai: new AiService(store, skills) };
-  seedAdmin(ctx);
+  await seedAdmin(ctx);
   return ctx;
 }
 
-function seedAdmin({ config, store }: HubContext) {
+async function seedAdmin({ config, store }: HubContext) {
   if (!config.adminEmail || !config.adminPassword) return;
-  const existing = store.listUsers().find((u) => u.email === config.adminEmail!.toLowerCase());
+  const existing = (await store.listUsers()).find((u) => u.email === config.adminEmail!.toLowerCase());
   if (existing) {
-    if (existing.role !== "admin") store.updateUser(existing.id, { role: "admin", scopes: Object.values(SCOPES) });
+    if (existing.role !== "admin") await store.updateUser(existing.id, { role: "admin", scopes: Object.values(SCOPES) });
     return;
   }
-  store.createUser({ email: config.adminEmail, password: config.adminPassword, name: "Admin", role: "admin" });
+  try {
+    await store.createUser({ email: config.adminEmail, password: config.adminPassword, name: "Admin", role: "admin" });
+  } catch (e) {
+    // Another cold-starting instance may have seeded it first.
+    if ((e as { status?: number }).status !== 409) throw e;
+    return;
+  }
   console.log(`[hub] Seeded admin ${config.adminEmail}`);
 }
 

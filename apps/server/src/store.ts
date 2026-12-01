@@ -1,5 +1,5 @@
 import { ALL_SCOPES, FREE_SCOPES, type ProviderName, type Scope } from "@hub/core";
-import type { DB } from "./db/index.js";
+import type { Db } from "./db/index.js";
 import { hashPassword, newApiKey, newId, SecretBox, sha256, verifyPassword } from "./auth/crypto.js";
 
 export interface User {
@@ -112,144 +112,147 @@ export class HttpError extends Error {
 export const sanitizeScopes = (s: unknown): Scope[] =>
   Array.isArray(s) ? ([...new Set(s)].filter((x) => ALL_SCOPES.includes(x as Scope)) as Scope[]) : [];
 
-/** Data access layer for accounts, keys, approvals, provider keys and usage. */
+/** Data access layer for accounts, keys, approvals, provider keys and usage. Works on SQLite and Postgres. */
 export class HubStore {
   readonly box: SecretBox;
   constructor(
-    readonly db: DB,
+    readonly db: Db,
     secret: string,
   ) {
     this.box = new SecretBox(secret);
   }
 
   // ---------- users ----------
-  createUser(input: { email: string; password: string; name?: string; role?: "user" | "admin" }): User {
+  async createUser(input: { email: string; password: string; name?: string; role?: "user" | "admin" }): Promise<User> {
     const email = input.email.trim().toLowerCase();
-    if (this.db.prepare("SELECT 1 FROM users WHERE email = ?").get(email)) throw new HttpError(409, "Email already registered", "email_taken");
+    if (await this.db.get("SELECT 1 AS x FROM users WHERE email = ?", email)) throw new HttpError(409, "Email already registered", "email_taken");
     const id = newId("usr");
     const role = input.role ?? "user";
     const scopes = role === "admin" ? ALL_SCOPES : FREE_SCOPES;
-    this.db
-      .prepare("INSERT INTO users (id, email, name, password_hash, role, scopes) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(id, email, input.name ?? "", hashPassword(input.password), role, JSON.stringify(scopes));
-    return this.getUser(id)!;
+    await this.db.run(
+      "INSERT INTO users (id, email, name, password_hash, role, scopes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id, email, input.name ?? "", hashPassword(input.password), role, JSON.stringify(scopes), now(),
+    );
+    return (await this.getUser(id))!;
   }
 
-  getUser(id: string): User | undefined {
-    const r = this.db.prepare("SELECT * FROM users WHERE id = ?").get(id) as Row | undefined;
+  async getUser(id: string): Promise<User | undefined> {
+    const r = await this.db.get("SELECT * FROM users WHERE id = ?", id);
     return r ? toUser(r) : undefined;
   }
 
-  authenticate(email: string, password: string): User | undefined {
-    const r = this.db.prepare("SELECT * FROM users WHERE email = ?").get(email.trim().toLowerCase()) as Row | undefined;
+  async authenticate(email: string, password: string): Promise<User | undefined> {
+    const r = await this.db.get("SELECT * FROM users WHERE email = ?", email.trim().toLowerCase());
     if (!r || !verifyPassword(password, r.password_hash)) return undefined;
     return toUser(r);
   }
 
-  listUsers(): User[] {
-    return (this.db.prepare("SELECT * FROM users ORDER BY created_at DESC").all() as Row[]).map(toUser);
+  async listUsers(): Promise<User[]> {
+    return (await this.db.all("SELECT * FROM users ORDER BY created_at DESC")).map(toUser);
   }
 
-  countAdmins(): number {
-    return this.db.prepare("SELECT COUNT(*) FROM users WHERE role = 'admin'").pluck().get() as number;
+  async countAdmins(): Promise<number> {
+    const r = await this.db.get<{ n: number }>("SELECT CAST(COUNT(*) AS INTEGER) AS n FROM users WHERE role = 'admin'");
+    return Number(r?.n ?? 0);
   }
 
-  updateUser(id: string, patch: Partial<Pick<User, "role" | "status" | "scopes" | "aiCredits" | "name">>): User {
-    const u = this.getUser(id);
-    if (!u) throw new HttpError(404, "User not found");
-    const next = { ...u, ...patch };
-    this.db
-      .prepare("UPDATE users SET role = ?, status = ?, scopes = ?, ai_credits = ?, name = ? WHERE id = ?")
-      .run(next.role, next.status, JSON.stringify(sanitizeScopes(next.scopes)), Math.max(0, Math.floor(next.aiCredits)), next.name, id);
-    return this.getUser(id)!;
+  async updateUser(id: string, patch: Partial<Pick<User, "role" | "status" | "scopes" | "aiCredits" | "name">>, db: Db = this.db): Promise<User> {
+    const r = await db.get("SELECT * FROM users WHERE id = ?", id);
+    if (!r) throw new HttpError(404, "User not found");
+    const next = { ...toUser(r), ...patch };
+    await db.run(
+      "UPDATE users SET role = ?, status = ?, scopes = ?, ai_credits = ?, name = ? WHERE id = ?",
+      next.role, next.status, JSON.stringify(sanitizeScopes(next.scopes)), Math.max(0, Math.floor(next.aiCredits)), next.name, id,
+    );
+    return toUser((await db.get("SELECT * FROM users WHERE id = ?", id))!);
   }
 
-  setPassword(id: string, password: string): void {
-    this.db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(password), id);
+  async setPassword(id: string, password: string): Promise<void> {
+    await this.db.run("UPDATE users SET password_hash = ? WHERE id = ?", hashPassword(password), id);
   }
 
-  /** Atomically consume one hub AI credit. Returns false if none left. */
-  consumeCredit(userId: string, amount = 1): boolean {
-    const r = this.db.prepare("UPDATE users SET ai_credits = ai_credits - ? WHERE id = ? AND ai_credits >= ?").run(amount, userId, amount);
-    return r.changes === 1;
+  /** Atomically consume hub AI credits. Returns false if not enough are left. */
+  async consumeCredit(userId: string, amount = 1): Promise<boolean> {
+    return (await this.db.run("UPDATE users SET ai_credits = ai_credits - ? WHERE id = ? AND ai_credits >= ?", amount, userId, amount)) === 1;
   }
 
-  refundCredit(userId: string, amount = 1): void {
-    this.db.prepare("UPDATE users SET ai_credits = ai_credits + ? WHERE id = ?").run(amount, userId);
+  async refundCredit(userId: string, amount = 1): Promise<void> {
+    await this.db.run("UPDATE users SET ai_credits = ai_credits + ? WHERE id = ?", amount, userId);
   }
 
   // ---------- api keys ----------
-  createApiKey(userId: string, input: { name: string; scopes?: Scope[]; expiresAt?: string | null }): { key: ApiKey; secret: string } {
-    const user = this.getUser(userId);
+  async createApiKey(userId: string, input: { name: string; scopes?: Scope[]; expiresAt?: string | null }): Promise<{ key: ApiKey; secret: string }> {
+    const user = await this.getUser(userId);
     if (!user) throw new HttpError(404, "User not found");
     const requested = input.scopes ? sanitizeScopes(input.scopes) : user.scopes;
     const notHeld = requested.filter((s) => !user.scopes.includes(s));
     if (notHeld.length) throw new HttpError(403, `You do not hold scope(s): ${notHeld.join(", ")}. Request access first.`, "scope_not_held");
     const secret = newApiKey();
     const id = newId("key");
-    this.db
-      .prepare("INSERT INTO api_keys (id, user_id, name, prefix, key_hash, scopes, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .run(id, userId, input.name || "default", secret.slice(0, 12), sha256(secret), JSON.stringify(requested), input.expiresAt ?? null);
-    return { key: this.getApiKey(id)!, secret };
+    await this.db.run(
+      "INSERT INTO api_keys (id, user_id, name, prefix, key_hash, scopes, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      id, userId, input.name || "default", secret.slice(0, 12), sha256(secret), JSON.stringify(requested), input.expiresAt ?? null, now(),
+    );
+    return { key: (await this.getApiKey(id))!, secret };
   }
 
-  getApiKey(id: string): ApiKey | undefined {
-    const r = this.db.prepare("SELECT * FROM api_keys WHERE id = ?").get(id) as Row | undefined;
+  async getApiKey(id: string): Promise<ApiKey | undefined> {
+    const r = await this.db.get("SELECT * FROM api_keys WHERE id = ?", id);
     return r ? toKey(r) : undefined;
   }
 
-  listApiKeys(userId?: string): ApiKey[] {
+  async listApiKeys(userId?: string): Promise<ApiKey[]> {
     const rows = userId
-      ? this.db.prepare("SELECT * FROM api_keys WHERE user_id = ? ORDER BY created_at DESC").all(userId)
-      : this.db.prepare("SELECT * FROM api_keys ORDER BY created_at DESC").all();
-    return (rows as Row[]).map(toKey);
+      ? await this.db.all("SELECT * FROM api_keys WHERE user_id = ? ORDER BY created_at DESC", userId)
+      : await this.db.all("SELECT * FROM api_keys ORDER BY created_at DESC");
+    return rows.map(toKey);
   }
 
-  updateApiKeyScopes(id: string, scopes: Scope[]): ApiKey {
-    this.db.prepare("UPDATE api_keys SET scopes = ? WHERE id = ?").run(JSON.stringify(sanitizeScopes(scopes)), id);
-    const k = this.getApiKey(id);
+  async updateApiKeyScopes(id: string, scopes: Scope[]): Promise<ApiKey> {
+    await this.db.run("UPDATE api_keys SET scopes = ? WHERE id = ?", JSON.stringify(sanitizeScopes(scopes)), id);
+    const k = await this.getApiKey(id);
     if (!k) throw new HttpError(404, "Key not found");
     return k;
   }
 
-  revokeApiKey(id: string): void {
-    this.db.prepare("UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?) WHERE id = ?").run(now(), id);
+  async revokeApiKey(id: string): Promise<void> {
+    await this.db.run("UPDATE api_keys SET revoked_at = COALESCE(revoked_at, ?) WHERE id = ?", now(), id);
   }
 
   /** Resolve a presented secret into (user, key, effective scopes) or undefined. */
-  verifyApiKey(secret: string): { user: User; key: ApiKey; scopes: Scope[] } | undefined {
-    const r = this.db.prepare("SELECT * FROM api_keys WHERE key_hash = ?").get(sha256(secret)) as Row | undefined;
+  async verifyApiKey(secret: string): Promise<{ user: User; key: ApiKey; scopes: Scope[] } | undefined> {
+    const r = await this.db.get("SELECT * FROM api_keys WHERE key_hash = ?", sha256(secret));
     if (!r) return undefined;
     const key = toKey(r);
     if (key.revokedAt) return undefined;
     if (key.expiresAt && Date.parse(key.expiresAt) < Date.now()) return undefined;
-    const user = this.getUser(key.userId);
+    const user = await this.getUser(key.userId);
     if (!user || user.status !== "active") return undefined;
-    this.db.prepare("UPDATE api_keys SET last_used_at = ? WHERE id = ?").run(now(), key.id);
+    await this.db.run("UPDATE api_keys SET last_used_at = ? WHERE id = ?", now(), key.id);
     return { user, key, scopes: key.scopes.filter((s) => user.scopes.includes(s)) };
   }
 
   // ---------- access requests ----------
-  createRequest(userId: string, input: { kind: "scope" | "credits"; scope?: Scope; credits?: number; reason?: string }): AccessRequest {
-    const existing = this.db
-      .prepare("SELECT id FROM access_requests WHERE user_id = ? AND kind = ? AND COALESCE(scope,'') = ? AND status = 'pending'")
-      .get(userId, input.kind, input.scope ?? "") as Row | undefined;
+  async createRequest(userId: string, input: { kind: "scope" | "credits"; scope?: Scope; credits?: number; reason?: string }): Promise<AccessRequest> {
+    const existing = await this.db.get(
+      "SELECT id FROM access_requests WHERE user_id = ? AND kind = ? AND COALESCE(scope,'') = ? AND status = 'pending'",
+      userId, input.kind, input.scope ?? "",
+    );
     if (existing) throw new HttpError(409, "You already have a pending request of this kind", "request_pending");
     const id = newId("req");
-    this.db
-      .prepare("INSERT INTO access_requests (id, user_id, kind, scope, credits_requested, reason) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(id, userId, input.kind, input.scope ?? null, input.credits ?? null, input.reason ?? "");
-    return this.getRequest(id)!;
+    await this.db.run(
+      "INSERT INTO access_requests (id, user_id, kind, scope, credits_requested, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id, userId, input.kind, input.scope ?? null, input.credits ?? null, input.reason ?? "", now(),
+    );
+    return (await this.getRequest(id))!;
   }
 
-  getRequest(id: string): AccessRequest | undefined {
-    const r = this.db
-      .prepare("SELECT r.*, u.email FROM access_requests r JOIN users u ON u.id = r.user_id WHERE r.id = ?")
-      .get(id) as Row | undefined;
+  async getRequest(id: string, db: Db = this.db): Promise<AccessRequest | undefined> {
+    const r = await db.get("SELECT r.*, u.email FROM access_requests r JOIN users u ON u.id = r.user_id WHERE r.id = ?", id);
     return r ? toReq(r) : undefined;
   }
 
-  listRequests(filter: { userId?: string; status?: string } = {}): AccessRequest[] {
+  async listRequests(filter: { userId?: string; status?: string } = {}): Promise<AccessRequest[]> {
     const where: string[] = [];
     const args: unknown[] = [];
     if (filter.userId) (where.push("r.user_id = ?"), args.push(filter.userId));
@@ -257,66 +260,62 @@ export class HubStore {
     const sql = `SELECT r.*, u.email FROM access_requests r JOIN users u ON u.id = r.user_id ${
       where.length ? "WHERE " + where.join(" AND ") : ""
     } ORDER BY r.created_at DESC`;
-    return (this.db.prepare(sql).all(...args) as Row[]).map(toReq);
+    return (await this.db.all(sql, ...args)).map(toReq);
   }
 
   /** Approve/deny a request. Approving a scope request grants the scope to the user;
    *  approving credits adds `credits` (default: requested amount) to their balance. */
-  decideRequest(id: string, adminId: string, decision: { approve: boolean; credits?: number; note?: string }): AccessRequest {
-    const req = this.getRequest(id);
-    if (!req) throw new HttpError(404, "Request not found");
-    if (req.status !== "pending") throw new HttpError(409, "Request already decided");
-    this.db.transaction(() => {
+  async decideRequest(id: string, adminId: string, decision: { approve: boolean; credits?: number; note?: string }): Promise<AccessRequest> {
+    return this.db.tx(async (tx) => {
+      const req = await this.getRequest(id, tx);
+      if (!req) throw new HttpError(404, "Request not found");
+      if (req.status !== "pending") throw new HttpError(409, "Request already decided");
       if (decision.approve) {
-        const user = this.getUser(req.userId)!;
+        const user = toUser((await tx.get("SELECT * FROM users WHERE id = ?", req.userId))!);
         if (req.kind === "scope" && req.scope) {
-          this.updateUser(user.id, { scopes: [...new Set([...user.scopes, req.scope])] });
+          await this.updateUser(user.id, { scopes: [...new Set([...user.scopes, req.scope])] }, tx);
         } else if (req.kind === "credits") {
           const credits = decision.credits ?? req.creditsRequested ?? 0;
           // Credits are only usable with the AI scope, so granting credits also grants ai:invoke.
-          this.updateUser(user.id, {
-            aiCredits: user.aiCredits + credits,
-            scopes: [...new Set([...user.scopes, "ai:invoke" as Scope])],
-          });
+          await this.updateUser(user.id, { aiCredits: user.aiCredits + credits, scopes: [...new Set([...user.scopes, "ai:invoke" as Scope])] }, tx);
         }
       }
-      this.db
-        .prepare("UPDATE access_requests SET status = ?, decided_by = ?, decided_at = ?, note = ? WHERE id = ?")
-        .run(decision.approve ? "approved" : "denied", adminId, now(), decision.note ?? null, id);
-    })();
-    return this.getRequest(id)!;
+      await tx.run(
+        "UPDATE access_requests SET status = ?, decided_by = ?, decided_at = ?, note = ? WHERE id = ?",
+        decision.approve ? "approved" : "denied", adminId, now(), decision.note ?? null, id,
+      );
+      return (await this.getRequest(id, tx))!;
+    });
   }
 
   // ---------- provider keys ----------
-  setProviderKey(owner: string, input: { provider: ProviderName; apiKey: string; baseUrl?: string | null; model?: string | null }): ProviderKeyInfo {
-    const enc = this.box.encrypt(input.apiKey);
-    this.db
-      .prepare(
-        `INSERT INTO provider_keys (id, owner, provider, enc_key, last4, base_url, model) VALUES (?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(owner, provider) DO UPDATE SET enc_key = excluded.enc_key, last4 = excluded.last4,
-           base_url = excluded.base_url, model = excluded.model, created_at = excluded.created_at`,
-      )
-      .run(newId("pk"), owner, input.provider, enc, input.apiKey.slice(-4), input.baseUrl || null, input.model || null);
-    return this.listProviderKeys(owner).find((p) => p.provider === input.provider)!;
+  async setProviderKey(owner: string, input: { provider: ProviderName; apiKey: string; baseUrl?: string | null; model?: string | null }): Promise<ProviderKeyInfo> {
+    await this.db.run(
+      `INSERT INTO provider_keys (id, owner, provider, enc_key, last4, base_url, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(owner, provider) DO UPDATE SET enc_key = excluded.enc_key, last4 = excluded.last4,
+         base_url = excluded.base_url, model = excluded.model, created_at = excluded.created_at`,
+      newId("pk"), owner, input.provider, this.box.encrypt(input.apiKey), input.apiKey.slice(-4), input.baseUrl || null, input.model || null, now(),
+    );
+    return (await this.listProviderKeys(owner)).find((p) => p.provider === input.provider)!;
   }
 
-  listProviderKeys(owner: string): ProviderKeyInfo[] {
-    return (this.db.prepare("SELECT * FROM provider_keys WHERE owner = ? ORDER BY provider").all(owner) as Row[]).map(toProv);
+  async listProviderKeys(owner: string): Promise<ProviderKeyInfo[]> {
+    return (await this.db.all("SELECT * FROM provider_keys WHERE owner = ? ORDER BY provider", owner)).map(toProv);
   }
 
-  deleteProviderKey(owner: string, provider: ProviderName): void {
-    this.db.prepare("DELETE FROM provider_keys WHERE owner = ? AND provider = ?").run(owner, provider);
+  async deleteProviderKey(owner: string, provider: ProviderName): Promise<void> {
+    await this.db.run("DELETE FROM provider_keys WHERE owner = ? AND provider = ?", owner, provider);
   }
 
   /** Decrypted credentials (server-side only — never return to clients). */
-  getProviderSecret(owner: string, provider: ProviderName): { apiKey: string; baseUrl?: string; model?: string } | undefined {
-    const r = this.db.prepare("SELECT * FROM provider_keys WHERE owner = ? AND provider = ?").get(owner, provider) as Row | undefined;
+  async getProviderSecret(owner: string, provider: ProviderName): Promise<{ apiKey: string; baseUrl?: string; model?: string } | undefined> {
+    const r = await this.db.get("SELECT * FROM provider_keys WHERE owner = ? AND provider = ?", owner, provider);
     if (!r) return undefined;
     return { apiKey: this.box.decrypt(r.enc_key), baseUrl: r.base_url ?? undefined, model: r.model ?? undefined };
   }
 
   // ---------- usage ----------
-  recordUsage(e: {
+  async recordUsage(e: {
     userId?: string;
     keyId?: string;
     channel: "mcp" | "a2a" | "rest";
@@ -327,41 +326,37 @@ export class HubStore {
     outputTokens?: number;
     credits?: number;
     ok?: boolean;
-  }): void {
-    this.db
-      .prepare(
-        `INSERT INTO usage_events (user_id, key_id, channel, action, provider, key_source, input_tokens, output_tokens, credits, ok)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .run(
-        e.userId ?? null,
-        e.keyId ?? null,
-        e.channel,
-        e.action,
-        e.provider ?? null,
-        e.keySource ?? null,
-        e.inputTokens ?? 0,
-        e.outputTokens ?? 0,
-        e.credits ?? 0,
-        e.ok === false ? 0 : 1,
-      );
+  }): Promise<void> {
+    await this.db.run(
+      `INSERT INTO usage_events (user_id, key_id, channel, action, provider, key_source, input_tokens, output_tokens, credits, ok, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      e.userId ?? null, e.keyId ?? null, e.channel, e.action, e.provider ?? null, e.keySource ?? null,
+      e.inputTokens ?? 0, e.outputTokens ?? 0, e.credits ?? 0, e.ok === false ? 0 : 1, now(),
+    );
   }
 
-  usageSummary(userId?: string) {
+  /** Fire-and-forget usage logging for hot paths (never fails the request). */
+  logUsage(e: Parameters<HubStore["recordUsage"]>[0]): void {
+    this.recordUsage(e).catch((err) => console.error("[hub] usage log failed:", err));
+  }
+
+  async usageSummary(userId?: string) {
     const where = userId ? "WHERE user_id = ?" : "";
     const args = userId ? [userId] : [];
-    const totals = this.db
-      .prepare(
-        `SELECT COUNT(*) AS calls, COALESCE(SUM(input_tokens),0) AS inputTokens, COALESCE(SUM(output_tokens),0) AS outputTokens,
-                COALESCE(SUM(credits),0) AS credits FROM usage_events ${where}`,
+    const t = await this.db.get(
+      `SELECT CAST(COUNT(*) AS INTEGER) AS calls, CAST(COALESCE(SUM(input_tokens),0) AS INTEGER) AS "inputTokens",
+              CAST(COALESCE(SUM(output_tokens),0) AS INTEGER) AS "outputTokens", CAST(COALESCE(SUM(credits),0) AS INTEGER) AS credits
+       FROM usage_events ${where}`,
+      ...args,
+    );
+    const totals = { calls: Number(t?.calls ?? 0), inputTokens: Number(t?.inputTokens ?? 0), outputTokens: Number(t?.outputTokens ?? 0), credits: Number(t?.credits ?? 0) };
+    const byAction = (
+      await this.db.all(
+        `SELECT channel, action, CAST(COUNT(*) AS INTEGER) AS calls FROM usage_events ${where} GROUP BY channel, action ORDER BY calls DESC LIMIT 50`,
+        ...args,
       )
-      .get(...args);
-    const byAction = this.db
-      .prepare(`SELECT channel, action, COUNT(*) AS calls FROM usage_events ${where} GROUP BY channel, action ORDER BY calls DESC LIMIT 50`)
-      .all(...args);
-    const recent = this.db
-      .prepare(`SELECT * FROM usage_events ${where} ORDER BY id DESC LIMIT 25`)
-      .all(...args);
+    ).map((r) => ({ ...r, calls: Number(r.calls) }));
+    const recent = await this.db.all(`SELECT * FROM usage_events ${where} ORDER BY id DESC LIMIT 25`, ...args);
     return { totals, byAction, recent };
   }
 }

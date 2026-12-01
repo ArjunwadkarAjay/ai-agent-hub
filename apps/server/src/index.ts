@@ -1,6 +1,6 @@
 import { createApp, createContext, VERSION } from "./app.js";
 
-const ctx = createContext();
+const ctx = await createContext();
 const app = createApp(ctx);
 const { port, host, publicUrl } = ctx.config;
 

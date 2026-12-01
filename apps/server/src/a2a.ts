@@ -132,7 +132,7 @@ export class HubAgentExecutor implements AgentExecutor {
     if (!principal) return reply([textPart("Unauthenticated. Send Authorization: Bearer <hub API key>.")]);
 
     const { skills, store } = this.ctx;
-    const usage = (action: string, ok = true) => store.recordUsage({ userId: principal.user.id, keyId: principal.key?.id, channel: "a2a", action, ok });
+    const usage = (action: string, ok = true) => store.logUsage({ userId: principal.user.id, keyId: principal.key?.id, channel: "a2a", action, ok });
 
     const parts = rc.userMessage.parts ?? [];
     const textIn = parts

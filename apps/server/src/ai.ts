@@ -24,10 +24,10 @@ export class AiService {
   ) {}
 
   /** Which providers are available to this user, and from where. */
-  availability(userId: string) {
-    const user = this.store.getUser(userId);
-    const byok = this.store.listProviderKeys(userId).map((p) => p.provider);
-    const hub = this.store.listProviderKeys(HUB_OWNER).map((p) => p.provider);
+  async availability(userId: string) {
+    const user = (await this.store.getUser(userId));
+    const byok = (await this.store.listProviderKeys(userId)).map((p) => p.provider);
+    const hub = (await this.store.listProviderKeys(HUB_OWNER)).map((p) => p.provider);
     return { byok, hub, credits: user?.aiCredits ?? 0, hasScope: Boolean(user?.scopes.includes(SCOPES.AI_INVOKE)) };
   }
 
@@ -47,20 +47,20 @@ export class AiService {
 
     // 1) Bring-your-own key — no credits consumed.
     for (const p of order) {
-      const creds = this.store.getProviderSecret(userId, p);
+      const creds = (await this.store.getProviderSecret(userId, p));
       if (creds) return this.run(principal, p, creds, input, system, "byok", channel);
     }
     // 2) Hub-funded key — consumes one credit per request.
     for (const p of order) {
-      const creds = this.store.getProviderSecret(HUB_OWNER, p);
+      const creds = (await this.store.getProviderSecret(HUB_OWNER, p));
       if (!creds) continue;
-      if (!this.store.consumeCredit(userId)) {
+      if (!(await this.store.consumeCredit(userId))) {
         throw new HttpError(402, "No AI credits left. Add your own model key or request credits from your dashboard.", "no_credits");
       }
       try {
         return await this.run(principal, p, creds, input, system, "hub", channel);
       } catch (e) {
-        this.store.refundCredit(userId);
+        (await this.store.refundCredit(userId));
         throw e;
       }
     }
@@ -86,7 +86,7 @@ export class AiService {
         { system, prompt: input.prompt, model: input.model ?? creds.model ?? DEFAULT_MODELS[provider] },
         { provider, ...creds },
       );
-      this.store.recordUsage({
+      this.store.logUsage({
         ...base,
         inputTokens: result.usage.inputTokens,
         outputTokens: result.usage.outputTokens,
@@ -94,7 +94,7 @@ export class AiService {
       });
       return { ...result, keySource };
     } catch (e) {
-      this.store.recordUsage({ ...base, ok: false });
+      this.store.logUsage({ ...base, ok: false });
       throw new HttpError(502, `Model provider error (${provider}): ${(e as Error).message}`, "provider_error");
     }
   }

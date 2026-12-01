@@ -24,7 +24,15 @@ registerProvider({
 });
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hub-test-"));
-const ctx = createContext({ dataDir, dbPath: ":memory:", secret: "test-secret", publicUrl: "http://127.0.0.1" });
+// With DATABASE_URL set (CI's postgres job) the same suite runs against Postgres on a clean schema.
+if (process.env.DATABASE_URL) {
+  const { default: pg } = await import("pg");
+  const c = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  await c.connect();
+  await c.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
+  await c.end();
+}
+const ctx = await createContext({ dataDir, dbPath: ":memory:", secret: "test-secret", publicUrl: "http://127.0.0.1" });
 const app = createApp(ctx);
 let server: Server;
 let base: string;
@@ -46,7 +54,10 @@ beforeAll(async () => {
   admin = await signup("admin@example.com");
   dev = await signup("dev@example.com", { requestCredits: 5, reason: "trying the agent" });
 });
-afterAll(() => server?.close());
+afterAll(async () => {
+  server?.close();
+  await ctx.store.db.close();
+});
 
 describe("accounts & keys", () => {
   it("first user is admin, later users get free scopes only", () => {

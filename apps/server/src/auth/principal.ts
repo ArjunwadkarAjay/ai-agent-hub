@@ -55,14 +55,14 @@ export function identify(store: HubStore, sessions: Sessions) {
     try {
       const apiKey = extractApiKey(req);
       if (apiKey) {
-        const v = store.verifyApiKey(apiKey);
+        const v = (await store.verifyApiKey(apiKey));
         if (v) req.principal = { user: v.user, key: v.key, via: "api_key", scopes: v.scopes };
         else (req as any).invalidApiKey = true;
       } else {
         const token = req.cookies?.[SESSION_COOKIE];
         if (token) {
           const uid = await sessions.verify(token);
-          const user = uid ? store.getUser(uid) : undefined;
+          const user = uid ? (await store.getUser(uid)) : undefined;
           if (user && user.status === "active") req.principal = { user, via: "session", scopes: user.scopes };
         }
       }

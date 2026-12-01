@@ -11,9 +11,9 @@ export function publicRoutes(ctx: HubContext, pkgVersion: string): Router {
   const r = Router();
   const { skills, store, config } = ctx;
 
-  r.get("/health", (_req, res) => res.json({ ok: true, version: pkgVersion }));
+  r.get("/health", async (_req, res) => res.json({ ok: true, version: pkgVersion }));
 
-  r.get("/info", (_req, res) =>
+  r.get("/info", async (_req, res) =>
     res.json({
       name: "ai-agent-hub",
       version: pkgVersion,
@@ -25,8 +25,8 @@ export function publicRoutes(ctx: HubContext, pkgVersion: string): Router {
   );
 
   // Catalog (names/descriptions) is public so the website can show it.
-  r.get("/skills", (_req, res) => res.json({ skills: skills.list() }));
-  r.get("/tools", (_req, res) =>
+  r.get("/skills", async (_req, res) => res.json({ skills: skills.list() }));
+  r.get("/tools", async (_req, res) =>
     res.json({
       tools: [
         ...builtinTools.map(describeTool),
@@ -36,10 +36,10 @@ export function publicRoutes(ctx: HubContext, pkgVersion: string): Router {
   );
 
   // Full skill content requires a key with skills:read.
-  r.get("/skills/:name", requireScope(SCOPES.SKILLS_READ), (req, res, next) => {
+  r.get("/skills/:name", requireScope(SCOPES.SKILLS_READ), async (req, res, next) => {
     const s = skills.get(param(req, "name"));
     if (!s) return next(new HttpError(404, "Skill not found"));
-    store.recordUsage({ userId: req.principal!.user.id, keyId: req.principal!.key?.id, channel: "rest", action: `skill:${s.name}` });
+    store.logUsage({ userId: req.principal!.user.id, keyId: req.principal!.key?.id, channel: "rest", action: `skill:${s.name}` });
     res.json({ skill: s });
   });
 
@@ -50,7 +50,7 @@ export function publicRoutes(ctx: HubContext, pkgVersion: string): Router {
       const name = param(req, "name");
       try {
         const result = await runTool(name, req.body, { skills }, req.principal.scopes);
-        store.recordUsage({ userId: req.principal.user.id, keyId: req.principal.key?.id, channel: "rest", action: name });
+        store.logUsage({ userId: req.principal.user.id, keyId: req.principal.key?.id, channel: "rest", action: name });
         res.json({ result });
       } catch (e) {
         if (e instanceof ToolError) throw new HttpError(e.code === "not_found" ? 404 : e.code === "forbidden" ? 403 : 400, e.message, e.code);

@@ -22,7 +22,7 @@ export function buildMcpServer(ctx: HubContext, principal: Principal, version: s
   );
   const { store, skills } = ctx;
   const usage = (action: string, ok = true) =>
-    store.recordUsage({ userId: principal.user.id, keyId: principal.key?.id, channel: "mcp", action, ok });
+    store.logUsage({ userId: principal.user.id, keyId: principal.key?.id, channel: "mcp", action, ok });
 
   for (const tool of toolsForScopes(principal.scopes)) {
     server.registerTool(

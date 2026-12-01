@@ -24,6 +24,8 @@ cp .env.example .env   # fill in HUB_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC
 docker compose up -d --build
 ```
 
+Or on **Vercel** (website + serverless backend + free Neon Postgres, deployed by GitHub Actions on every push to `main`): see [deployment/vercel/README.md](deployment/vercel/README.md).
+
 Connect Claude Code (any MCP client works the same way — URL + bearer header):
 
 ```bash
@@ -40,6 +42,8 @@ packages/sdk       @hub/sdk  — thin client (REST + A2A), starting point for pu
 apps/server        @hub/server — Express: REST /api, MCP /mcp, A2A /a2a, auth, SQLite, serves web/dist
 web/               @hub/web — Vite + React site (docs, setup guides, dashboard, admin)
 docs/              architecture, access control, extending
+deployment/vercel/ Vercel configs + build script for the server and web projects
+.github/workflows/ CI (tests on SQLite and Postgres, build) and CD to Vercel on main
 ```
 
 ## Access model
@@ -67,7 +71,8 @@ See [docs/access-control.md](docs/access-control.md).
 ```bash
 npm run dev        # backend with reload on :8787
 npm run dev:web    # website on :5173 (proxies /api, /mcp, /a2a to :8787)
-npm test           # core + server tests (MCP and A2A tested with the official client SDKs)
+npm test           # i18n check + core + server tests (MCP and A2A tested with the official client SDKs)
+DATABASE_URL=postgres://… npm test -w @hub/server   # same server tests against Postgres
 ```
 
 Configuration is via environment variables — see [.env.example](.env.example).

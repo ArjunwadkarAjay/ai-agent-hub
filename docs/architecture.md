@@ -12,7 +12,7 @@
                 │ /      web/dist (React)                               │
                 └───────┬───────────────┬───────────────┬───────────────┘
                         │               │               │
-                 packages/core     SQLite (data/)    LLM providers
+                 packages/core     SQLite or Postgres LLM providers
                  skills + tools    users, keys,      Anthropic / OpenAI /
                  + LLM adapters    requests, usage   Gemini (BYOK or hub)
 ```
@@ -38,4 +38,4 @@
 
 ## Storage
 
-SQLite via better-sqlite3, migrations in `apps/server/src/db/migrations/*.sql` applied at startup. Model keys are AES-256-GCM encrypted with a key derived from `HUB_SECRET`; API keys are stored as SHA-256 hashes; passwords use scrypt.
+`apps/server/src/db/index.ts` exposes one async interface with two drivers: **Postgres** (`pg`) when `DATABASE_URL` is set (Vercel + Neon), otherwise **SQLite** (better-sqlite3) for local dev, Docker and tests. Migrations are embedded in `db/migrations.ts` (a SQLite and a Postgres variant per step) and applied at startup; on Postgres an advisory lock serialises concurrent cold starts. Model keys are AES-256-GCM encrypted with a key derived from `HUB_SECRET`; API keys are stored as SHA-256 hashes; passwords use scrypt.

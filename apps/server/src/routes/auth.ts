@@ -39,17 +39,17 @@ export function authRoutes(ctx: HubContext): Router {
     "/signup",
     ah(async (req, res) => {
       const body = parse(Signup, req.body);
-      const makeAdmin = config.firstUserIsAdmin && store.countAdmins() === 0;
-      const user = store.createUser({ email: body.email, password: body.password, name: body.name, role: makeAdmin ? "admin" : "user" });
+      const makeAdmin = config.firstUserIsAdmin && (await store.countAdmins()) === 0;
+      const user = (await store.createUser({ email: body.email, password: body.password, name: body.name, role: makeAdmin ? "admin" : "user" }));
       // Free-tier key is issued immediately so the user can connect tools right away.
-      const { key, secret } = store.createApiKey(user.id, { name: "default" });
-      if (body.providerKey) store.setProviderKey(user.id, body.providerKey);
+      const { key, secret } = (await store.createApiKey(user.id, { name: "default" }));
+      if (body.providerKey) (await store.setProviderKey(user.id, body.providerKey));
       const requests = [];
       if (!makeAdmin && (body.requestAi || body.requestCredits)) {
         if (body.requestCredits) {
-          requests.push(store.createRequest(user.id, { kind: "credits", credits: body.requestCredits, reason: body.reason }));
+          requests.push((await store.createRequest(user.id, { kind: "credits", credits: body.requestCredits, reason: body.reason })));
         } else {
-          requests.push(store.createRequest(user.id, { kind: "scope", scope: "ai:invoke", reason: body.reason }));
+          requests.push((await store.createRequest(user.id, { kind: "scope", scope: "ai:invoke", reason: body.reason })));
         }
       }
       await setCookie(res, user.id);
@@ -61,7 +61,7 @@ export function authRoutes(ctx: HubContext): Router {
     "/login",
     ah(async (req, res) => {
       const body = parse(z.object({ email: z.string(), password: z.string() }), req.body);
-      const user = store.authenticate(body.email, body.password);
+      const user = (await store.authenticate(body.email, body.password));
       if (!user) throw new HttpError(401, "Invalid email or password", "invalid_credentials");
       if (user.status !== "active") throw new HttpError(403, "Account suspended", "suspended");
       await setCookie(res, user.id);
@@ -69,16 +69,16 @@ export function authRoutes(ctx: HubContext): Router {
     }),
   );
 
-  r.post("/logout", (_req, res) => {
+  r.post("/logout", async (_req, res) => {
     res.clearCookie(SESSION_COOKIE, { path: "/" });
     res.json({ ok: true });
   });
 
-  r.get("/me", (req, res) => {
+  r.get("/me", async (req, res) => {
     // 200 with user:null when logged out, so the website can probe without console errors.
     if (!req.principal || req.principal.via !== "session") return void res.json({ user: null });
     const user = req.principal.user;
-    res.json({ user, ai: ctx.ai.availability(user.id), approvalScopes: APPROVAL_SCOPES });
+    res.json({ user, ai: await ctx.ai.availability(user.id), approvalScopes: APPROVAL_SCOPES });
   });
 
   r.post(
@@ -87,8 +87,8 @@ export function authRoutes(ctx: HubContext): Router {
     ah(async (req, res) => {
       const body = parse(z.object({ current: z.string(), next: z.string().min(8) }), req.body);
       const u = req.principal!.user;
-      if (!store.authenticate(u.email, body.current)) throw new HttpError(401, "Current password is wrong");
-      store.setPassword(u.id, body.next);
+      if (!(await store.authenticate(u.email, body.current))) throw new HttpError(401, "Current password is wrong");
+      (await store.setPassword(u.id, body.next));
       res.json({ ok: true });
     }),
   );

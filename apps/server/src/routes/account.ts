@@ -13,11 +13,11 @@ export function accountRoutes(ctx: HubContext): Router {
   r.use(requireSession);
 
   // ----- API keys -----
-  r.get("/keys", (req, res) => res.json({ keys: store.listApiKeys(req.principal!.user.id) }));
+  r.get("/keys", async (req, res) => res.json({ keys: (await store.listApiKeys(req.principal!.user.id)) }));
 
   r.post(
     "/keys",
-    ah((req, res) => {
+    ah(async (req, res) => {
       const body = parse(
         z.object({
           name: z.string().min(1).max(60),
@@ -27,60 +27,60 @@ export function accountRoutes(ctx: HubContext): Router {
         req.body,
       );
       const expiresAt = body.expiresInDays ? new Date(Date.now() + body.expiresInDays * 86400000).toISOString() : null;
-      const { key, secret } = store.createApiKey(req.principal!.user.id, { name: body.name, scopes: body.scopes as any, expiresAt });
+      const { key, secret } = (await store.createApiKey(req.principal!.user.id, { name: body.name, scopes: body.scopes as any, expiresAt }));
       res.status(201).json({ key, secret, note: "Store this secret now — it will not be shown again." });
     }),
   );
 
   r.patch(
     "/keys/:id",
-    ah((req, res) => {
+    ah(async (req, res) => {
       const body = parse(z.object({ scopes: z.array(z.enum(ALL_SCOPES as [string, ...string[]])) }), req.body);
-      const key = store.getApiKey(param(req, "id"));
+      const key = (await store.getApiKey(param(req, "id")));
       const user = req.principal!.user;
       if (!key || key.userId !== user.id) throw new HttpError(404, "Key not found");
       const notHeld = body.scopes.filter((s) => !user.scopes.includes(s as any));
       if (notHeld.length) throw new HttpError(403, `You do not hold scope(s): ${notHeld.join(", ")}`);
-      res.json({ key: store.updateApiKeyScopes(key.id, body.scopes as any) });
+      res.json({ key: (await store.updateApiKeyScopes(key.id, body.scopes as any)) });
     }),
   );
 
   r.delete(
     "/keys/:id",
-    ah((req, res) => {
-      const key = store.getApiKey(param(req, "id"));
+    ah(async (req, res) => {
+      const key = (await store.getApiKey(param(req, "id")));
       if (!key || key.userId !== req.principal!.user.id) throw new HttpError(404, "Key not found");
-      store.revokeApiKey(key.id);
+      (await store.revokeApiKey(key.id));
       res.json({ ok: true });
     }),
   );
 
   // ----- Bring-your-own model provider keys -----
-  r.get("/provider-keys", (req, res) => res.json({ providerKeys: store.listProviderKeys(req.principal!.user.id) }));
+  r.get("/provider-keys", async (req, res) => res.json({ providerKeys: (await store.listProviderKeys(req.principal!.user.id)) }));
 
   r.put(
     "/provider-keys/:provider",
-    ah((req, res) => {
+    ah(async (req, res) => {
       const provider = parse(z.enum(PROVIDERS), param(req, "provider"));
       const body = parse(z.object({ apiKey: z.string().min(8), baseUrl: z.url().optional(), model: z.string().optional() }), req.body);
-      res.json({ providerKey: store.setProviderKey(req.principal!.user.id, { provider, ...body }) });
+      res.json({ providerKey: (await store.setProviderKey(req.principal!.user.id, { provider, ...body })) });
     }),
   );
 
   r.delete(
     "/provider-keys/:provider",
-    ah((req, res) => {
-      store.deleteProviderKey(req.principal!.user.id, param(req, "provider") as ProviderName);
+    ah(async (req, res) => {
+      (await store.deleteProviderKey(req.principal!.user.id, param(req, "provider") as ProviderName));
       res.json({ ok: true });
     }),
   );
 
   // ----- Access requests (AI scope / hub credits) -----
-  r.get("/access-requests", (req, res) => res.json({ requests: store.listRequests({ userId: req.principal!.user.id }) }));
+  r.get("/access-requests", async (req, res) => res.json({ requests: (await store.listRequests({ userId: req.principal!.user.id })) }));
 
   r.post(
     "/access-requests",
-    ah((req, res) => {
+    ah(async (req, res) => {
       const body = parse(
         z.discriminatedUnion("kind", [
           z.object({ kind: z.literal("scope"), scope: z.enum(APPROVAL_SCOPES as [string, ...string[]]), reason: z.string().max(2000).optional() }),
@@ -90,12 +90,12 @@ export function accountRoutes(ctx: HubContext): Router {
       );
       const user = req.principal!.user;
       if (body.kind === "scope" && user.scopes.includes(body.scope as any)) throw new HttpError(409, "You already have this scope");
-      res.status(201).json({ request: store.createRequest(user.id, body as any) });
+      res.status(201).json({ request: (await store.createRequest(user.id, body as any)) });
     }),
   );
 
   // ----- Usage -----
-  r.get("/usage", (req, res) => res.json(store.usageSummary(req.principal!.user.id)));
+  r.get("/usage", async (req, res) => res.json((await store.usageSummary(req.principal!.user.id))));
 
   return r;
 }
