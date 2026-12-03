@@ -1,0 +1,241 @@
+{
+  "common": {
+    "cancel": "キャンセル", "close": "閉じる", "confirm": "確認", "copy": "コピー", "copied": "コピーしました", "copyFailed": "クリップボードにコピーできませんでした",
+    "creditExplain": "1 クレジット = AI リクエスト 1 回", "go": "開始", "hide": "隠す", "show": "表示", "loadFailed": "読み込めませんでした", "none": "なし",
+    "notFound": "ページが見つかりません", "optional": "任意", "remove": "削除", "removed": "削除しました", "save": "保存", "saved": "保存しました"
+  },
+  "nav": {
+    "docs": "ドキュメント", "connect": "接続", "skills": "スキル", "dashboard": "ダッシュボード", "admin": "管理", "login": "ログイン", "logout": "ログアウト",
+    "getKey": "API キーを取得", "menu": "メニュー", "main": "メイン", "skip": "本文へスキップ"
+  },
+  "footer": { "tagline": "ai-agent-hub · セルフホスト型 MCP + A2A + スキル", "apiInfo": "API 情報", "agentCard": "Agent Card" },
+  "theme": {
+    "title": "外観", "mode": "モード", "system": "システム", "light": "ライト", "dark": "ダーク", "accent": "アクセントカラー",
+    "accents": { "teal": "ティール", "blue": "ブルー", "green": "グリーン", "amber": "アンバー", "rose": "ローズ", "graphite": "グラファイト", "violet": "バイオレット" }
+  },
+  "language": { "title": "言語", "search": "言語を検索" },
+  "roles": { "admin": "管理者", "user": "ユーザー" },
+  "status": { "active": "有効", "pending": "保留中", "approved": "承認済み", "denied": "却下", "revoked": "失効", "suspended": "停止中", "expired": "期限切れ" },
+  "scopes": {
+    "skills:read": { "desc": "スキル一覧と手順を読む（MCP プロンプト/リソース、REST、A2A）" },
+    "tools:basic": { "desc": "決定的なツール（regex、JSON、ハッシュ、semver など）と /mcp へのアクセス" },
+    "a2a:basic": { "desc": "A2A でハブのエージェントと対話（スキル・ツールのコマンド）" },
+    "ai:invoke": { "desc": "AI 機能（ask_agent、A2A の自由入力）。管理者の承認が必要" },
+    "automatic": "自動", "approval": "管理者の承認", "free": "無料", "notHeld": "アカウントにまだ付与されていません"
+  },
+  "providers": {
+    "names": { "anthropic": "Anthropic", "openai": "OpenAI（または互換）", "gemini": "Google Gemini" },
+    "short": { "anthropic": "Anthropic", "openai": "OpenAI", "gemini": "Gemini" },
+    "provider": "プロバイダー", "apiKey": "API キー", "model": "モデル", "default": "デフォルト", "modelHint": "空欄ならハブのデフォルトモデルを使用します",
+    "baseUrl": "ベース URL", "baseUrlHint": "任意 — OpenRouter や Ollama など OpenAI 互換 API 用",
+    "storedEncrypted": "暗号化して保存され、あなたのリクエストにのみ使われます。再表示はできません。",
+    "byokTitle": "自分のモデルキー", "byokDesc": "自分のキーを使うと AI リクエストで優先的に使われ、ハブのクレジットを消費しません。",
+    "notSet": "未設定", "add": "キーを追加", "replace": "置き換え",
+    "removeTitle": "{provider} のキーを削除しますか？", "removeBody": "AI リクエストは、クレジットがあればハブのクレジットを使います。"
+  },
+  "home": {
+    "title": "すべてのコーディングエージェントに、ひとつのハブを。",
+    "lead": "Claude Code、Gemini CLI、Codex、Copilot、Cursor、そして独自のエージェントに同じスキルと開発ツールを。標準の MCP / A2A エンドポイントで、キーはあなたが管理します。",
+    "ctaPrimary": "無料の API キーを取得", "ctaSecondary": "ツールを接続", "codeTitle": "Claude Code ならコマンド 1 つ", "featuresLabel": "機能",
+    "features": {
+      "skills": { "title": "再利用できるスキル", "body": "コードレビュー、コミットメッセージ、テスト、デバッグ、リファクタリング、ドキュメント、セキュリティレビューを、どのクライアントでも読める `SKILL.md` ファイルで提供。", "link": "スキルを見る" },
+      "mcp": { "title": "MCP ツール", "body": "エージェントが常に必要とする決定的なツール：regex、JSON、ハッシュ、JWT、semver、コミット lint、diff。モデル不要。", "link": "ツールを見る" },
+      "a2a": { "title": "A2A エージェント", "body": "公開 Agent Card 付きの Agent2Agent エンドポイント。他のエージェントがハブを見つけて呼び出せます。", "link": "A2A ガイド" }
+    },
+    "flowTitle": "アクセスの仕組み",
+    "flow": {
+      "signup": { "title": "登録", "body": "無料機能とキーをすぐに。" },
+      "keys": { "title": "キーを絞る", "body": "キーごとに異なる権限を。" },
+      "request": { "title": "AI を申請", "body": "自分のキーを使うか、クレジットを申請。" },
+      "approve": { "title": "管理者が承認", "body": "AI を使える人は管理者が決めます。" }
+    },
+    "flowLink": "アクセスについて詳しく"
+  },
+  "auth": {
+    "loginTitle": "おかえりなさい", "loginLead": "ログインしてキーとアクセスを管理します。", "loginButton": "ログイン",
+    "noAccount": "アカウントをお持ちでないですか？", "signupLink": "作成する", "haveAccount": "アカウントをお持ちですか？", "loginLink": "ログイン",
+    "signupTitle": "アカウント作成", "signupLead": "スキル、MCP ツール、A2A コマンドは無料です。AI 機能には管理者の承認が必要です。",
+    "name": "名前", "email": "メールアドレス", "password": "パスワード", "passwordHint": "8 文字以上", "passwordShort": "パスワードは 8 文字以上にしてください",
+    "aiTitle": "AI エージェントへのアクセス",
+    "ai": {
+      "none": { "title": "今はしない", "body": "無料機能のみ使います。AI は後から申請できます。" },
+      "byok": { "title": "モデルの API キーを持っている", "body": "自分の Anthropic / OpenAI / Gemini キーを使います。管理者が AI を有効にします。" },
+      "credits": { "title": "ハブのクレジットを申請", "body": "キーがない場合、ハブのキーで支払われるクレジットを申請します。" }
+    },
+    "creditsRequested": "申請するクレジット", "reason": "何に使いますか？", "reasonHint": "管理者の判断材料になります",
+    "signupButton": "アカウントを作成", "doneTitle": "準備完了", "doneLead": "無料プランの API キーです。",
+    "firstAdmin": "最初のユーザーなので、このアカウントがハブの管理者になりました。", "requestPending": "AI の申請は管理者の確認待ちです。ダッシュボードで確認できます。",
+    "connectTool": "ツールを接続", "goDashboard": "ダッシュボードへ"
+  },
+  "dash": {
+    "nav": { "overview": "概要", "keys": "API キー", "ai": "AI アクセス", "usage": "利用状況" },
+    "welcome": "こんにちは、{name} さん",
+    "stats": { "keys": "有効なキー", "active": "ハブを呼び出せます", "access": "アクセス", "aiOn": "AI 有効", "free": "無料プラン", "scopes": "権限 {n} / 4", "credits": "AI クレジット", "ownKeys": "自分のモデルキー" },
+    "checklist": {
+      "title": "はじめに", "progress": "{total} 件中 {done} 件完了",
+      "createKey": { "title": "API キーを作成", "body": "ツールやマシンごとにキーを分けると失効が簡単です。" },
+      "connect": { "title": "コーディングツールを接続", "body": "ハブの MCP エンドポイントを Claude Code、Codex、Gemini CLI、Copilot などに追加します。" },
+      "requestAi": { "title": "AI アクセスを取得", "body": "自分のモデルキーを追加するかクレジットを申請し、管理者が承認します。" },
+      "aiKey": { "title": "キーから AI を使う", "body": "いずれかのキーに ai:invoke 権限を追加します。" }
+    }
+  },
+  "keys": {
+    "lead": "ツールやマシンごとに、必要な権限だけを持つキーを発行しましょう。", "new": "新しいキー", "newDesc": "シークレットは作成後に一度だけ表示されます。",
+    "create": "キーを作成", "name": "名前", "nameHint": "ツール名とマシン名など、分かりやすい名前", "scopes": "権限",
+    "expires": "有効期限", "never": "無期限", "days": "{n} 日", "lastUsed": "最終使用", "status": "状態",
+    "aiLocked": "ai:invoke は管理者の承認後に使えるようになります。", "requestAi": "AI アクセスを申請",
+    "createdTitle": "新しい API キー", "shownOnce": "今すぐコピーしてください。後から表示することはできません。", "copiedIt": "コピーしました",
+    "editScopes": "権限を編集", "editTitle": "「{name}」の権限", "editDesc": "変更は、このキーを使うクライアントに即時反映されます。",
+    "revoke": "失効", "revokeTitle": "「{name}」を失効させますか？", "revokeBody": "このキーを使うツールはすぐに動かなくなります。元に戻せません。", "revoked": "キーを失効させました",
+    "emptyTitle": "API キーはまだありません", "emptyBody": "キーを作成して最初のツールを接続しましょう。",
+    "effective": "キーが使えるのはアカウントが持つ権限だけです：実効アクセス = **キーの権限 ∩ アカウントの権限**。"
+  },
+  "ai": {
+    "lead": "ハブの AI エージェントを MCP（`ask_agent`）、A2A、REST から使えます。", "enabled": "AI 有効", "pending": "申請中", "notEnabled": "未有効",
+    "enabledHint": "アカウントで AI が承認されています。ツールから使うには、キーに `ai:invoke` を追加してください。",
+    "requestTitle": "アクセスを申請", "requestDesc": "モデル利用料の支払い方法を選んでください。申請はすべて管理者が確認します。",
+    "requestMoreDesc": "ハブのクレジットが足りませんか？追加を申請できます。",
+    "kinds": {
+      "scope": { "title": "自分のモデルキーで AI を有効化", "body": "下でキーを追加すると、クレジットを使わずにリクエストできます。" },
+      "credits": { "title": "ハブのクレジットを申請", "body": "モデルキーがない場合。1 リクエストごとに 1 クレジット消費します。" }
+    },
+    "credits": "クレジット", "send": "申請を送信", "requestSent": "申請を送信しました。管理者が確認します",
+    "requested": "申請日時", "what": "申請内容", "note": "メモ", "nCredits": "{n} クレジット"
+  },
+  "usage": {
+    "lead": "MCP、A2A、REST でキーを使って行われた呼び出しです。", "calls": "呼び出し", "tokens": "モデルトークン", "credits": "消費クレジット",
+    "byAction": "アクション別", "recent": "最近のアクティビティ", "channel": "チャネル", "action": "アクション", "ok": "OK", "failed": "失敗",
+    "emptyTitle": "まだアクティビティはありません", "emptyBody": "キーを使ってツールを接続すると、ここに呼び出しが表示されます。"
+  },
+  "admin": {
+    "only": "このページは管理者専用です。",
+    "nav": { "requests": "申請", "users": "ユーザー", "providers": "モデルプロバイダー" },
+    "requestsLead": "AI アクセスとクレジットの申請を確認します。",
+    "stats": { "pending": "保留中", "users": "ユーザー", "hubKeys": "ハブのモデルキー", "hubKeysHint": "クレジットの原資", "creditsSpent": "{n} クレジット消費" },
+    "noHubKey": "ハブのモデルキーが未設定のため、付与したクレジットはまだ使えません。モデルプロバイダーで追加してください。",
+    "noPendingTitle": "すべて対応済みです", "noPendingBody": "新しい AI・クレジットの申請はここに表示されます。",
+    "wants": "の申請：", "wantsCredits": "{n} クレジットを申請", "notePlaceholder": "メモ（任意）", "approve": "承認", "deny": "却下",
+    "approved": "{email} を承認しました", "denied": "{email} を却下しました",
+    "usersLead": "ユーザーをクリックすると、ロール・状態・権限・クレジットを変更できます。", "searchUsers": "メールまたは名前で検索",
+    "userCount": { "other": "{count} 人のユーザー" },
+    "noUsers": "該当するユーザーがいません", "user": "ユーザー", "role": "ロール", "joined": "{date} に登録", "ownKeys": "自分のキー",
+    "accountScopes": "アカウントの権限", "selfNote": "自分自身のロールや状態は変更できません。",
+    "providersLead": "AI クレジットを持つユーザーのためにハブが使うキーです。自分のキーを持つユーザーはそちらを使います。"
+  },
+  "docs": {
+    "groups": { "start": "はじめに", "connect": "接続", "reference": "リファレンス" },
+    "nav": { "overview": "概要", "quickstart": "セルフホスト", "access": "アカウントとアクセス", "clients": "ツールを接続", "skills": "スキル", "mcp": "MCP エンドポイント", "a2a": "A2A エンドポイント", "api": "REST API" },
+    "previous": "前へ", "next": "次へ", "pager": "ページ送り", "onThisPage": "このページの内容",
+    "overview": {
+      "lead": "ai-agent-hub は、コーディングツールやエージェントに **再利用できるスキル**、**MCP 経由の開発ツール**、**A2A エージェント** を提供するセルフホスト型サーバーです。ユーザーごとの API キーと、管理者承認制の AI アクセスを備えています。",
+      "endpoint": "エンドポイント", "auth": "認証", "mcp": "MCP（Streamable HTTP）", "a2a": "A2A（JSON-RPC、v1.0 + v0.3）", "card": "A2A Agent Card", "rest": "REST API",
+      "authKey": "{scope} を持つ Bearer キー", "public": "公開", "restAuth": "カタログは公開、内容とツールにはキーが必要",
+      "startHere": "ここから始める",
+      "s1link": "アカウントを作成", "s1": "無料の API キーがすぐに発行されます。",
+      "s2link": "ツールを接続", "s2": "Claude Code、Gemini CLI、Codex、Copilot、Cursor など。",
+      "s3link": "AI アクセスを申請", "s3": "自分のモデルキーまたはハブのクレジットで。",
+      "s4link": "自分のハブを運用", "s4": "Docker または Node.js で。"
+    },
+    "quickstart": {
+      "lead": "ハブは 1 つの Node.js サービス（Express + SQLite）で、このサイトも配信します。",
+      "docker": "Docker", "node": "Node.js 22+", "config": "設定", "dev": "開発",
+      "after": "`http://localhost:8787` を開き、管理者としてログインします。AI クレジットを配るには **管理 → モデルプロバイダー** でハブのモデルキーを追加します。",
+      "variable": "変数", "default": "デフォルト", "purpose": "用途",
+      "vars": {
+        "port": "HTTP ポート", "publicUrl": "Agent Card と設定例に使う外部 URL",
+        "secret": "セッションの署名と保存したモデルキーの暗号化に使用。本番では設定し、変更しないでください",
+        "admin": "起動時に管理者アカウントを作成", "firstAdmin": "管理者がいなければ最初の登録者が管理者になります",
+        "db": "SQLite データベースの保存先", "skills": "SKILL.md スキルのフォルダー", "rate": "キーごとの 1 分あたりのリクエスト数",
+        "cors": "ダッシュボードの Cookie をクロスオリジンで使えるオリジン", "models": "プロバイダーごとのデフォルトモデル"
+      },
+      "https": "キーを配布する前に、ハブを HTTPS（Caddy や nginx など）の背後に置いてください。API キーは Bearer トークンです。"
+    },
+    "access": {
+      "lead": "すべてのリクエストは権限付きの API キーを使います。無料機能は登録直後から使え、AI 機能には管理者の承認が必要です。",
+      "scopes": "権限", "scope": "権限", "grants": "できること", "how": "取得方法", "flow": "流れ",
+      "f1": "**登録する。** 無料の権限と `default` API キー（一度だけ表示）付きで、アカウントがすぐ有効になります。",
+      "f2": "**キーを追加作成する。** 権限の組み合わせと有効期限を個別に設定できます（例：CI 用の `skills:read` 専用キー）。いつでも失効できます。",
+      "f3": "**AI アクセスを申請する**（`ai:invoke`）：自分のモデルキー（Anthropic、OpenAI 互換、Gemini — 暗号化保存、クレジット不要）を使うか、ハブのクレジットを申請します。",
+      "f4": "**管理者が確認し、** 承認（必要ならクレジット数を調整）または却下します。",
+      "f5": "**キーに `ai:invoke` を追加する。** キーに権限が自動で付くことはありません。",
+      "effective": "キーの実効権限 = **キーの権限 ∩ アカウントの権限**。アカウントの停止や権限の削除は、そのすべてのキーに即時反映されます。",
+      "resolution": "どのモデルキーが使われるか",
+      "resolutionBody": "AI リクエストでは、まずあなた自身のキーを使います。なければハブのキーを使い、1 クレジット消費します。どちらもなければ、案内付きで `402` を返します。"
+    },
+    "clients": {
+      "lead": "どのツールも同じ MCP エンドポイントと `Authorization: Bearer` ヘッダーを使います。ツールを選んでください：",
+      "pick": "コーディングツール", "keyLabel": "API キー", "keyPlaceholder": "キーを貼り付けると設定例に反映されます（ブラウザー内のみ）",
+      "keyHint": "キーは下の設定例を埋めるためだけに使われます。", "myKeys": "キーを管理", "getKey": "無料キーを取得",
+      "reference": "公式ドキュメント",
+      "formatsChange": "設定形式はよく変わります。うまくいかない場合はツールの MCP ドキュメントを確認してください。必要なのは URL とヘッダーだけです。",
+      "agentsTitle": "自律エージェント（A2A）",
+      "agentsBody": "A2A 対応エージェントは `{card}` からハブを見つけ、同じ Bearer キーで `{a2a}` にメッセージを送ります。"
+    },
+    "skills": {
+      "lead": "スキルは `SKILL.md` を含むフォルダーです。YAML フロントマター（`name`、`description`）と Markdown の手順で構成され、ハブがすべてのクライアントに配信します。",
+      "available": "利用できるスキル", "none": "スキルがインストールされていません", "ways": "スキルの使い方",
+      "way": { "prompt": "MCP プロンプト", "tool": "MCP ツール", "resource": "MCP リソース", "a2a": "A2A", "rest": "REST", "files": "ローカルファイル" },
+      "addOwn": "独自のスキルを追加", "restart": "新しいスキルを読み込むにはハブを再起動します。コード変更は不要です。"
+    },
+    "mcp": {
+      "lead": "`POST /mcp` — ステートレスな Streamable HTTP トランスポート。各キーには、権限で許可されたツールだけが見えます。",
+      "tools": "ツール", "tool": "ツール", "description": "説明", "raw": "直接リクエスト", "code": "コードから（TypeScript）",
+      "promptsNote": "プロンプト：スキルごとに 1 つ。リソース：`skill://{name}`。"
+    },
+    "a2a": {
+      "lead": "ハブは Agent2Agent エージェントです：JSON-RPC、プロトコル v1.0（v0.3 互換）。",
+      "endpoints": "エンドポイント：`{a2a}` · ディスカバリー：`{card}`",
+      "commands": "コマンド",
+      "cmd": { "help": "コマンド一覧", "skills": "スキルの一覧・取得", "tools": "決定的ツールを実行、またはデータパート `{\"tool\",\"args\"}` を送信", "applySkill": "AI エージェントでスキルを適用", "ask": "それ以外は AI コーディングアシスタントへ" },
+      "sdk": "公式 JS SDK", "hubSdk": "ハブ SDK（開発中）",
+      "hubSdkBody": "`packages/sdk` には軽量な `HubClient`（REST + A2A）があり、TypeScript と Python の SDK の土台になります。"
+    },
+    "api": {
+      "lead": "マシン向けエンドポイントは `Authorization: Bearer aah_…`（または `X-API-Key`）を受け付けます。アカウント系はダッシュボードのセッションを使い、API キーではキーやアカウントを管理できません。",
+      "method": "メソッド", "path": "パス", "notes": "説明",
+      "rows": {
+        "health": "死活確認", "info": "エンドポイント、権限、プロバイダー", "skills": "スキル一覧（公開）", "skill": "スキルの内容 — `skills:read`",
+        "tools": "JSON Schema 付きツール一覧（公開）", "runTool": "ツールを実行。JSON 本文 = 引数", "ask": "`{prompt, skill?, provider?, model?}` — `ai:invoke`",
+        "signup": "アカウント作成（任意で AI 申請やモデルキー追加）", "login": "ダッシュボードのセッション Cookie", "me": "現在のユーザーと AI の利用可否",
+        "keys": "API キーの一覧・作成", "key": "権限の変更・失効", "providerKeys": "自分のモデルキー",
+        "requests": "`ai:invoke` またはクレジットを申請", "usage": "利用状況", "admin": "ユーザー、キー、承認、プロバイダー、利用状況（管理者）"
+      },
+      "errors": "エラーは `{\"error\":{\"code\",\"message\"}}` の形式で、対応するステータスを返します：401、402（クレジットまたはモデルキーなし）、403（権限）、429（レート制限）。"
+    }
+  },
+  "clients": {
+    "kinds": { "cliIde": "CLI · IDE", "desktop": "デスクトップアプリ", "cli": "CLI", "ide": "IDE", "vscodeExt": "VS Code 拡張", "generic": "任意のクライアント" },
+    "claude-code": {
+      "s0": "ハブをリモート HTTP MCP サーバーとして追加します。全プロジェクトなら `--scope user`、`.mcp.json` で共有するなら `--scope project`。",
+      "s1": "接続を確認します（Claude Code 内で `/mcp` でも可）：",
+      "note": "ハブのスキルは MCP プロンプト（`/mcp__ai-agent-hub__code-review`）として表示されます。Claude Code のネイティブスキルとして使うには、`skills` フォルダーを `.claude/skills/` にコピーします。"
+    },
+    "claude-desktop": {
+      "s0": "Claude Desktop の設定はローカル（stdio）サーバーを起動するため、`mcp-remote` でハブに接続します。設定 → 開発者 → 設定を編集 を開きます：",
+      "s1": "Claude Desktop を再起動すると、ハブのツールがツールメニューに表示されます。"
+    },
+    "gemini": {
+      "s0": "`~/.gemini/settings.json`（プロジェクトなら `.gemini/settings.json`）にサーバーを追加します。`httpUrl` で Streamable HTTP を指定します：",
+      "s1": "または CLI で：",
+      "s2": "Gemini CLI 内で `/mcp` を実行すると、ツールとプロンプトを確認できます。"
+    },
+    "codex": {
+      "s0": "`~/.codex/config.toml` に HTTP サーバーを追加します。キーは環境変数から読むので、ファイルには残りません：",
+      "s1": "シェルのプロファイルでキーを export してから Codex を起動します："
+    },
+    "vscode": {
+      "s0": "`.vscode/mcp.json` を作成します（または「MCP: Add Server」→ HTTP）。VS Code は一度だけキーを尋ね、安全に保存します：",
+      "s1": "Copilot Chat をエージェントモードで開き、ツール選択で ai-agent-hub のツールを有効にします。"
+    },
+    "copilot-cli": { "s0": "Copilot CLI で `/mcp add` を実行するか、`~/.copilot/mcp-config.json` を編集します：" },
+    "cursor": { "s0": "`.cursor/mcp.json`（プロジェクト）または `~/.cursor/mcp.json`（グローバル）に追加します：" },
+    "windsurf": { "s0": "`~/.codeium/windsurf/mcp_config.json` に追加し、MCP パネルを更新します：" },
+    "cline": { "s0": "MCP サーバーパネル → Configure を開いて追加します：" },
+    "generic": {
+      "name": "その他の MCP クライアント",
+      "s0": "Streamable HTTP に対応したクライアントなら、URL とヘッダーだけで接続できます：",
+      "s1": "stdio のみ対応のクライアントは `mcp-remote` で接続できます：",
+      "s2": "MCP Inspector で手早くテスト："
+    }
+  }
+}

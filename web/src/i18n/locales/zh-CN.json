@@ -1,0 +1,241 @@
+{
+  "common": {
+    "cancel": "取消", "close": "关闭", "confirm": "确认", "copy": "复制", "copied": "已复制", "copyFailed": "无法复制到剪贴板",
+    "creditExplain": "1 积分 = 1 次 AI 请求", "go": "开始", "hide": "隐藏", "show": "显示", "loadFailed": "加载失败", "none": "无",
+    "notFound": "页面不存在", "optional": "可选", "remove": "删除", "removed": "已删除", "save": "保存", "saved": "已保存"
+  },
+  "nav": {
+    "docs": "文档", "connect": "接入", "skills": "技能", "dashboard": "控制台", "admin": "管理", "login": "登录", "logout": "退出登录",
+    "getKey": "获取 API 密钥", "menu": "菜单", "main": "主导航", "skip": "跳到正文"
+  },
+  "footer": { "tagline": "ai-agent-hub · 自托管 MCP + A2A + 技能", "apiInfo": "API 信息", "agentCard": "Agent Card" },
+  "theme": {
+    "title": "外观", "mode": "模式", "system": "跟随系统", "light": "浅色", "dark": "深色", "accent": "强调色",
+    "accents": { "teal": "青绿", "blue": "蓝色", "green": "绿色", "amber": "琥珀", "rose": "玫红", "graphite": "石墨", "violet": "紫色" }
+  },
+  "language": { "title": "语言", "search": "搜索语言" },
+  "roles": { "admin": "管理员", "user": "用户" },
+  "status": { "active": "有效", "pending": "待处理", "approved": "已批准", "denied": "已拒绝", "revoked": "已撤销", "suspended": "已停用", "expired": "已过期" },
+  "scopes": {
+    "skills:read": { "desc": "读取技能目录和说明（MCP 提示词/资源、REST、A2A）" },
+    "tools:basic": { "desc": "确定性工具（正则、JSON、哈希、semver 等）及 /mcp 访问" },
+    "a2a:basic": { "desc": "通过 A2A 与中心代理对话（技能和工具命令）" },
+    "ai:invoke": { "desc": "AI 功能（ask_agent、A2A 自由文本）。需管理员批准" },
+    "automatic": "自动", "approval": "管理员批准", "free": "免费", "notHeld": "你的账户尚未获得此权限"
+  },
+  "providers": {
+    "names": { "anthropic": "Anthropic", "openai": "OpenAI（或兼容）", "gemini": "Google Gemini" },
+    "short": { "anthropic": "Anthropic", "openai": "OpenAI", "gemini": "Gemini" },
+    "provider": "提供商", "apiKey": "API 密钥", "model": "模型", "default": "默认", "modelHint": "留空则使用中心的默认模型",
+    "baseUrl": "Base URL", "baseUrlHint": "可选，用于 OpenRouter、Ollama 等 OpenAI 兼容接口",
+    "storedEncrypted": "加密存储，仅用于你的请求，保存后无法再次查看。",
+    "byokTitle": "你的模型密钥", "byokDesc": "自带密钥：AI 请求优先使用它，不消耗中心积分。",
+    "notSet": "未设置", "add": "添加密钥", "replace": "替换",
+    "removeTitle": "删除 {provider} 密钥？", "removeBody": "之后 AI 请求将使用中心积分（如有）。"
+  },
+  "home": {
+    "title": "一个中心，服务你所有的编程智能体。",
+    "lead": "让 Claude Code、Gemini CLI、Codex、Copilot、Cursor 以及你自己的智能体使用同一套技能和开发工具 —— 通过标准的 MCP 和 A2A 端点，密钥由你掌控。",
+    "ctaPrimary": "免费获取 API 密钥", "ctaSecondary": "接入工具", "codeTitle": "Claude Code，一条命令", "featuresLabel": "功能",
+    "features": {
+      "skills": { "title": "可复用技能", "body": "代码审查、提交信息、测试、调试、重构、文档和安全审查，均为任何客户端都能加载的 `SKILL.md` 文件。", "link": "浏览技能" },
+      "mcp": { "title": "MCP 工具", "body": "智能体常用的确定性工具：正则、JSON、哈希、JWT、semver、提交检查和 diff。无需模型。", "link": "查看工具" },
+      "a2a": { "title": "A2A 智能体", "body": "带公开 Agent Card 的 Agent2Agent 端点，其他智能体可发现并调用本中心。", "link": "A2A 指南" }
+    },
+    "flowTitle": "访问方式",
+    "flow": {
+      "signup": { "title": "注册", "body": "立即获得免费功能和密钥。" },
+      "keys": { "title": "限定密钥权限", "body": "不同密钥，不同权限。" },
+      "request": { "title": "申请 AI", "body": "自带模型密钥或申请积分。" },
+      "approve": { "title": "管理员审批", "body": "由管理员决定谁可使用 AI。" }
+    },
+    "flowLink": "了解访问机制"
+  },
+  "auth": {
+    "loginTitle": "欢迎回来", "loginLead": "登录以管理你的密钥和访问权限。", "loginButton": "登录",
+    "noAccount": "还没有账户？", "signupLink": "立即注册", "haveAccount": "已有账户？", "loginLink": "登录",
+    "signupTitle": "创建账户", "signupLead": "技能、MCP 工具和 A2A 命令免费使用。AI 功能需管理员批准。",
+    "name": "姓名", "email": "邮箱", "password": "密码", "passwordHint": "至少 8 个字符", "passwordShort": "密码至少需要 8 个字符",
+    "aiTitle": "AI 智能体访问",
+    "ai": {
+      "none": { "title": "暂不需要", "body": "仅使用免费功能，之后可以再申请 AI。" },
+      "byok": { "title": "我有模型 API 密钥", "body": "使用你自己的 Anthropic、OpenAI 或 Gemini 密钥，由管理员开通 AI。" },
+      "credits": { "title": "申请中心积分", "body": "没有密钥？向管理员申请由中心密钥支付的积分。" }
+    },
+    "creditsRequested": "申请的积分", "reason": "你打算用来做什么？", "reasonHint": "帮助管理员决定",
+    "signupButton": "创建账户", "doneTitle": "一切就绪", "doneLead": "这是你的免费 API 密钥。",
+    "firstAdmin": "你是第一位用户，因此此账户成为中心管理员。", "requestPending": "你的 AI 申请正在等待管理员处理，可在控制台查看进度。",
+    "connectTool": "接入工具", "goDashboard": "前往控制台"
+  },
+  "dash": {
+    "nav": { "overview": "概览", "keys": "API 密钥", "ai": "AI 访问", "usage": "用量" },
+    "welcome": "你好，{name}",
+    "stats": { "keys": "有效密钥", "active": "可调用中心", "access": "访问级别", "aiOn": "已开通 AI", "free": "免费版", "scopes": "{n}/4 项权限", "credits": "AI 积分", "ownKeys": "自有模型密钥" },
+    "checklist": {
+      "title": "快速上手", "progress": "已完成 {done}/{total}",
+      "createKey": { "title": "创建 API 密钥", "body": "每个工具或机器一个密钥，便于撤销。" },
+      "connect": { "title": "接入编程工具", "body": "将中心的 MCP 端点添加到 Claude Code、Codex、Gemini CLI、Copilot 等。" },
+      "requestAi": { "title": "获取 AI 访问", "body": "添加自己的模型密钥或申请积分，由管理员批准。" },
+      "aiKey": { "title": "通过密钥使用 AI", "body": "为某个密钥添加 ai:invoke 权限。" }
+    }
+  },
+  "keys": {
+    "lead": "为每个工具或机器单独创建密钥，只授予所需权限。", "new": "新建密钥", "newDesc": "密钥仅在创建后显示一次。",
+    "create": "创建密钥", "name": "名称", "nameHint": "便于识别的名称，例如工具和机器", "scopes": "权限",
+    "expires": "有效期", "never": "永不过期", "days": "{n} 天", "lastUsed": "最近使用", "status": "状态",
+    "aiLocked": "ai:invoke 需管理员批准后才能使用。", "requestAi": "申请 AI 访问",
+    "createdTitle": "你的新 API 密钥", "shownOnce": "请立即复制 —— 之后将无法再次查看。", "copiedIt": "我已复制",
+    "editScopes": "编辑权限", "editTitle": "“{name}”的权限", "editDesc": "更改会立即作用于使用此密钥的客户端。",
+    "revoke": "撤销", "revokeTitle": "撤销“{name}”？", "revokeBody": "使用此密钥的工具将立即失效，且无法恢复。", "revoked": "密钥已撤销",
+    "emptyTitle": "还没有 API 密钥", "emptyBody": "创建一个密钥来接入你的第一个工具。",
+    "effective": "密钥只能使用账户已有的权限：实际权限 = **密钥权限 ∩ 账户权限**。"
+  },
+  "ai": {
+    "lead": "通过 MCP（`ask_agent`）、A2A 或 REST 使用中心的 AI 智能体。", "enabled": "已开通 AI", "pending": "申请处理中", "notEnabled": "未开通",
+    "enabledHint": "你的账户已获批 AI。为密钥添加 `ai:invoke` 即可在工具中使用。",
+    "requestTitle": "申请访问", "requestDesc": "选择模型用量的付费方式。每个申请都由管理员审核。",
+    "requestMoreDesc": "需要更多中心积分？可以申请充值。",
+    "kinds": {
+      "scope": { "title": "用自己的模型密钥开通 AI", "body": "在下方添加密钥，请求将使用它且不消耗积分。" },
+      "credits": { "title": "申请中心积分", "body": "适合没有模型密钥的情况，每次请求消耗 1 积分。" }
+    },
+    "credits": "积分", "send": "提交申请", "requestSent": "申请已提交，管理员将进行审核",
+    "requested": "申请时间", "what": "申请内容", "note": "备注", "nCredits": "{n} 积分"
+  },
+  "usage": {
+    "lead": "通过 MCP、A2A 和 REST 使用你的密钥进行的调用。", "calls": "调用次数", "tokens": "模型 Token", "credits": "已用积分",
+    "byAction": "按操作", "recent": "最近活动", "channel": "渠道", "action": "操作", "ok": "成功", "failed": "失败",
+    "emptyTitle": "暂无活动", "emptyBody": "用你的某个密钥接入工具后，调用记录会显示在这里。"
+  },
+  "admin": {
+    "only": "此页面仅限管理员访问。",
+    "nav": { "requests": "申请", "users": "用户", "providers": "模型提供商" },
+    "requestsLead": "审核 AI 访问和积分申请。",
+    "stats": { "pending": "待处理", "users": "用户", "hubKeys": "中心模型密钥", "hubKeysHint": "用于支付积分", "creditsSpent": "已消耗 {n} 积分" },
+    "noHubKey": "尚未配置中心模型密钥，已发放的积分暂时无法使用。请在“模型提供商”中添加。",
+    "noPendingTitle": "全部处理完毕", "noPendingBody": "新的 AI 和积分申请会显示在这里。",
+    "wants": "申请", "wantsCredits": "申请 {n} 积分", "notePlaceholder": "备注（可选）", "approve": "批准", "deny": "拒绝",
+    "approved": "已批准 {email}", "denied": "已拒绝 {email}",
+    "usersLead": "点击用户可修改角色、状态、权限或积分。", "searchUsers": "按邮箱或姓名搜索",
+    "userCount": { "other": "{count} 位用户" },
+    "noUsers": "没有匹配的用户", "user": "用户", "role": "角色", "joined": "{date} 加入", "ownKeys": "自有密钥",
+    "accountScopes": "账户权限", "selfNote": "你不能修改自己的角色或状态。",
+    "providersLead": "中心为持有 AI 积分的用户使用的密钥。有自有密钥的用户会使用自己的密钥。"
+  },
+  "docs": {
+    "groups": { "start": "入门", "connect": "接入", "reference": "参考" },
+    "nav": { "overview": "概览", "quickstart": "自托管", "access": "账户与访问", "clients": "接入编程工具", "skills": "技能", "mcp": "MCP 端点", "a2a": "A2A 端点", "api": "REST API" },
+    "previous": "上一页", "next": "下一页", "pager": "翻页", "onThisPage": "本页内容",
+    "overview": {
+      "lead": "ai-agent-hub 是一个自托管服务器，为编程工具和智能体提供**可复用技能**、**基于 MCP 的开发工具**以及一个 **A2A 智能体**，支持按用户分配 API 密钥，AI 访问需管理员批准。",
+      "endpoint": "端点", "auth": "认证", "mcp": "MCP（Streamable HTTP）", "a2a": "A2A（JSON-RPC，v1.0 + v0.3）", "card": "A2A Agent Card", "rest": "REST API",
+      "authKey": "带 {scope} 的 Bearer 密钥", "public": "公开", "restAuth": "目录公开；内容和工具需密钥",
+      "startHere": "从这里开始",
+      "s1link": "创建账户", "s1": "立即获得免费 API 密钥。",
+      "s2link": "接入编程工具", "s2": "Claude Code、Gemini CLI、Codex、Copilot、Cursor 等。",
+      "s3link": "申请 AI 访问", "s3": "使用自己的模型密钥或中心积分。",
+      "s4link": "部署自己的中心", "s4": "使用 Docker 或 Node.js。"
+    },
+    "quickstart": {
+      "lead": "中心是一个 Node.js 服务（Express + SQLite），同时提供本网站。",
+      "docker": "Docker", "node": "Node.js 22+", "config": "配置", "dev": "开发",
+      "after": "打开 `http://localhost:8787` 并以管理员身份登录。若要发放 AI 积分，请在 **管理 → 模型提供商** 中添加中心模型密钥。",
+      "variable": "变量", "default": "默认值", "purpose": "用途",
+      "vars": {
+        "port": "HTTP 端口", "publicUrl": "用于 Agent Card 和配置示例的外部 URL",
+        "secret": "用于签名会话并加密存储的模型密钥。生产环境务必设置并保持不变",
+        "admin": "启动时创建管理员账户", "firstAdmin": "若没有管理员，第一个注册的用户成为管理员",
+        "db": "SQLite 数据库位置", "skills": "SKILL.md 技能目录", "rate": "每个密钥每分钟请求数",
+        "cors": "允许跨域使用控制台 Cookie 的来源", "models": "各提供商的默认模型"
+      },
+      "https": "在分发密钥前，请将中心置于 HTTPS 之后（如 Caddy 或 nginx）—— API 密钥是 Bearer 令牌。"
+    },
+    "access": {
+      "lead": "每个请求都使用带权限的 API 密钥。免费功能注册后即可使用；AI 功能需管理员批准。",
+      "scopes": "权限", "scope": "权限", "grants": "可以做什么", "how": "如何获得", "flow": "工作流程",
+      "f1": "**注册。** 账户立即生效，拥有免费权限和一个 `default` API 密钥（仅显示一次）。",
+      "f2": "**创建更多密钥**，各自设置权限子集和可选有效期 —— 例如给 CI 用的只读 `skills:read` 密钥。可随时撤销。",
+      "f3": "**申请 AI 访问**（`ai:invoke`）：使用自己的模型密钥（Anthropic、OpenAI 兼容、Gemini —— 加密存储，不消耗积分），或申请中心积分。",
+      "f4": "**管理员审核**申请，批准（可调整积分数量）或拒绝。",
+      "f5": "**为密钥添加 `ai:invoke`。** 密钥永远不会自动获得权限。",
+      "effective": "密钥的实际权限 = **密钥权限 ∩ 账户权限**。停用账户或移除权限会立即影响其所有密钥。",
+      "resolution": "使用哪个模型密钥",
+      "resolutionBody": "处理 AI 请求时，中心优先使用你自己的密钥；否则使用中心密钥并扣除 1 积分；都没有时返回 `402` 及说明。"
+    },
+    "clients": {
+      "lead": "所有工具都使用同一个 MCP 端点，并带 `Authorization: Bearer` 请求头。选择你的工具：",
+      "pick": "编程工具", "keyLabel": "你的 API 密钥", "keyPlaceholder": "粘贴密钥以填充示例（仅保存在浏览器中）",
+      "keyHint": "密钥仅用于填充下方示例。", "myKeys": "管理我的密钥", "getKey": "免费获取密钥",
+      "reference": "官方文档",
+      "formatsChange": "各工具的配置格式经常变化。如果示例无效，请查看该工具的 MCP 文档 —— 只需要 URL 和请求头。",
+      "agentsTitle": "自主智能体（A2A）",
+      "agentsBody": "支持 A2A 的智能体通过 `{card}` 发现中心，并使用同一 Bearer 密钥向 `{a2a}` 发送消息。"
+    },
+    "skills": {
+      "lead": "技能是包含 `SKILL.md` 的文件夹：YAML 头信息（`name`、`description`）加 Markdown 说明。中心会把它们提供给所有客户端。",
+      "available": "可用技能", "none": "未安装任何技能", "ways": "使用技能的方式",
+      "way": { "prompt": "MCP 提示词", "tool": "MCP 工具", "resource": "MCP 资源", "a2a": "A2A", "rest": "REST", "files": "本地文件" },
+      "addOwn": "添加自己的技能", "restart": "重启中心即可加载新技能，无需改代码。"
+    },
+    "mcp": {
+      "lead": "`POST /mcp` —— 无状态 Streamable HTTP 传输。每个密钥只能看到其权限允许的工具。",
+      "tools": "工具", "tool": "工具", "description": "说明", "raw": "原始请求", "code": "在代码中使用（TypeScript）",
+      "promptsNote": "提示词：每个技能一个。资源：`skill://{name}`。"
+    },
+    "a2a": {
+      "lead": "中心是一个 Agent2Agent 智能体：JSON-RPC，协议 v1.0，兼容 v0.3。",
+      "endpoints": "端点：`{a2a}` · 发现：`{card}`",
+      "commands": "命令",
+      "cmd": { "help": "列出命令", "skills": "列出或获取技能", "tools": "运行确定性工具，或发送数据部分 `{\"tool\",\"args\"}`", "applySkill": "用 AI 智能体应用技能", "ask": "其他内容都交给 AI 编程助手" },
+      "sdk": "官方 JS SDK", "hubSdk": "中心 SDK（开发中）",
+      "hubSdkBody": "`packages/sdk` 提供轻量的 `HubClient`（REST + A2A），是 TypeScript 和 Python SDK 的基础。"
+    },
+    "api": {
+      "lead": "面向程序的端点接受 `Authorization: Bearer aah_…`（或 `X-API-Key`）。账户相关端点使用控制台会话 —— API 密钥无法管理密钥或账户。",
+      "method": "方法", "path": "路径", "notes": "说明",
+      "rows": {
+        "health": "健康检查", "info": "端点、权限和提供商", "skills": "技能目录（公开）", "skill": "技能内容 —— `skills:read`",
+        "tools": "带 JSON Schema 的工具目录（公开）", "runTool": "运行工具；JSON 请求体 = 参数", "ask": "`{prompt, skill?, provider?, model?}` —— `ai:invoke`",
+        "signup": "创建账户（可同时申请 AI 或添加模型密钥）", "login": "控制台会话 Cookie", "me": "当前用户及 AI 可用情况",
+        "keys": "列出或创建 API 密钥", "key": "修改权限或撤销", "providerKeys": "你的模型密钥",
+        "requests": "申请 `ai:invoke` 或积分", "usage": "你的用量", "admin": "用户、密钥、审批、提供商、用量（管理员）"
+      },
+      "errors": "错误格式为 `{\"error\":{\"code\",\"message\"}}`，并返回对应状态码：401、402（无积分或模型密钥）、403（权限）、429（限流）。"
+    }
+  },
+  "clients": {
+    "kinds": { "cliIde": "CLI · IDE", "desktop": "桌面应用", "cli": "CLI", "ide": "IDE", "vscodeExt": "VS Code 扩展", "generic": "任意客户端" },
+    "claude-code": {
+      "s0": "将中心添加为远程 HTTP MCP 服务器。使用 `--scope user` 对所有项目生效，或用 `--scope project` 通过 `.mcp.json` 共享。",
+      "s1": "检查是否已连接（或在 Claude Code 中运行 `/mcp`）：",
+      "note": "中心技能会显示为 MCP 提示词（`/mcp__ai-agent-hub__code-review`）。若要作为 Claude Code 原生技能使用，请将 `skills` 文件夹复制到 `.claude/skills/`。"
+    },
+    "claude-desktop": {
+      "s0": "Claude Desktop 的配置启动本地（stdio）服务器，因此需通过 `mcp-remote` 连接中心。打开 设置 → 开发者 → 编辑配置：",
+      "s1": "重启 Claude Desktop，中心工具会出现在工具菜单中。"
+    },
+    "gemini": {
+      "s0": "将服务器添加到 `~/.gemini/settings.json`（或项目中的 `.gemini/settings.json`）。`httpUrl` 表示使用 Streamable HTTP：",
+      "s1": "或使用 CLI：",
+      "s2": "在 Gemini CLI 中运行 `/mcp` 查看工具和提示词。"
+    },
+    "codex": {
+      "s0": "在 `~/.codex/config.toml` 中添加 HTTP 服务器。密钥从环境变量读取，不会写入文件：",
+      "s1": "在 shell 配置中导出密钥，然后启动 Codex："
+    },
+    "vscode": {
+      "s0": "创建 `.vscode/mcp.json`（或运行“MCP: Add Server”→ HTTP）。VS Code 只会询问一次密钥并安全保存：",
+      "s1": "在 Agent 模式下打开 Copilot Chat，并在工具选择器中启用 ai-agent-hub 工具。"
+    },
+    "copilot-cli": { "s0": "在 Copilot CLI 中运行 `/mcp add`，或编辑 `~/.copilot/mcp-config.json`：" },
+    "cursor": { "s0": "添加到 `.cursor/mcp.json`（项目）或 `~/.cursor/mcp.json`（全局）：" },
+    "windsurf": { "s0": "添加到 `~/.codeium/windsurf/mcp_config.json`，然后刷新 MCP 面板：" },
+    "cline": { "s0": "打开 MCP 服务器面板 → Configure，然后添加：" },
+    "generic": {
+      "name": "其他 MCP 客户端",
+      "s0": "任何支持 Streamable HTTP 的客户端只需 URL 和一个请求头：",
+      "s1": "只支持 stdio 的客户端可以通过 `mcp-remote` 连接：",
+      "s2": "使用 MCP Inspector 快速测试："
+    }
+  }
+}

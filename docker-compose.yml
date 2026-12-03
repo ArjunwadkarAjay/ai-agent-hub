@@ -1,0 +1,17 @@
+services:
+  hub:
+    build: .
+    image: ai-agent-hub:latest
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "8787:8787"
+    volumes:
+      - hub-data:/data
+      # Mount your own skills folder to add/override skills without rebuilding:
+      # - ./skills:/app/skills:ro
+    restart: unless-stopped
+
+volumes:
+  hub-data:

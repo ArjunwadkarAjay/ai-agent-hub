@@ -1,0 +1,136 @@
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Keep every main run (each may deploy); cancel superseded runs elsewhere.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: "22"
+  VERCEL_CLI_VERSION: "68.0.0"
+  VERCEL_TELEMETRY_DISABLED: "1"
+
+jobs:
+  test:
+    name: Test & build (SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Build core (typecheck of other packages imports its types)
+        run: npm run build -w @hub/core
+      - run: npm run typecheck
+      - name: Tests (i18n check, core tools, server incl. MCP + A2A)
+        run: npm test
+      - name: Build all packages and the web app
+        run: npm run build
+      - name: Build the Vercel server bundle
+        run: node deployment/vercel/server/build.mjs
+
+  test-postgres:
+    name: Server tests (Postgres)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hub_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/hub_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @hub/core
+      - run: npm test -w @hub/server
+
+  deploy:
+    name: Deploy to Vercel (production)
+    needs: [test, test-postgres]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.HUB_WEB_URL }}
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      HUB_SERVER_URL: ${{ vars.HUB_SERVER_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Check deployment settings
+        env:
+          SERVER_ID: ${{ secrets.VERCEL_PROJECT_ID_SERVER }}
+          WEB_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+        run: |
+          missing=""
+          for v in VERCEL_TOKEN VERCEL_ORG_ID SERVER_ID WEB_ID HUB_SERVER_URL; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing deployment settings:$missing. See deployment/vercel/README.md"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm install --global vercel@${{ env.VERCEL_CLI_VERSION }}
+
+      # ---------- server (API, MCP, A2A) ----------
+      - name: Deploy server
+        env:
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_SERVER }}
+        run: |
+          rm -rf .vercel
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --local-config deployment/vercel/server/vercel.json --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --local-config deployment/vercel/server/vercel.json --token="$VERCEL_TOKEN"
+
+      - name: Server health check
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$HUB_SERVER_URL/api/health"
+
+      # ---------- web (site + proxy to the server) ----------
+      - name: Deploy web
+        env:
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+        run: |
+          rm -rf .vercel
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          node deployment/vercel/render-web-config.mjs .vercel/web.vercel.json
+          vercel build --prod --local-config .vercel/web.vercel.json --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --local-config .vercel/web.vercel.json --token="$VERCEL_TOKEN"
+
+      - name: Web smoke check
+        if: vars.HUB_WEB_URL != ''
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "${{ vars.HUB_WEB_URL }}/api/health"
+          curl --fail --silent --show-error "${{ vars.HUB_WEB_URL }}/" | grep -q '<div id="root">'

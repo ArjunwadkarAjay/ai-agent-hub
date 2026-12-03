@@ -1,0 +1,30 @@
+{
+  "name": "ai-agent-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted AI agent hub exposing A2A, MCP, and reusable Skills for IDEs, coding CLIs, and autonomous agents.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/sdk",
+    "apps/server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @hub/core && npm run build -w @hub/sdk && npm run build -w @hub/server && npm run build -w @hub/web",
+    "dev": "npm run build -w @hub/core && npm run dev -w @hub/server",
+    "dev:web": "npm run dev -w @hub/web",
+    "start": "npm run start -w @hub/server",
+    "test": "npm run check:i18n -w @hub/web && npm run build -w @hub/core && npm test -w @hub/core && npm test -w @hub/server",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

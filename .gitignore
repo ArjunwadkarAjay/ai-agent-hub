@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+/data/
+*.db
+*.db-*
+coverage/
+.DS_Store
+.vercel/
