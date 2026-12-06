@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "Der Hub ist ein einzelner Node.js-Dienst (Express + SQLite), der auch diese Website ausliefert.",
-      "node": "Node.js 22+", "config": "Konfiguration", "dev": "Entwicklung",
+      "vercel": "Auf Vercel deployen", "vercelLead": "Ein Klick richtet das Projekt ein, legt eine kostenlose Neon-Postgres-Datenbank an und fragt nach `HUB_SECRET`, `ADMIN_EMAIL` und `ADMIN_PASSWORD`.", "vercelFork": "Geforkt? Ändern Sie `repository-url` im Button-Link auf Ihre eigene GitHub-URL.", "node": "Node.js 22+", "config": "Konfiguration", "dev": "Entwicklung",
       "after": "Öffne `http://localhost:8787` und melde dich als Admin an. Um KI-Credits zu vergeben, füge unter **Admin → Modellanbieter** einen Hub-Modellschlüssel hinzu.",
       "variable": "Variable", "default": "Standard", "purpose": "Zweck",
       "vars": {

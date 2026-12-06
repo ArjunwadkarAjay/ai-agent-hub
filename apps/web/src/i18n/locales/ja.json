@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "ハブは 1 つの Node.js サービス（Express + SQLite）で、このサイトも配信します。",
-      "node": "Node.js 22+", "config": "設定", "dev": "開発",
+      "vercel": "Vercel にデプロイ", "vercelLead": "ワンクリックでプロジェクトの作成、無料の Neon Postgres の用意、`HUB_SECRET`・`ADMIN_EMAIL`・`ADMIN_PASSWORD` の入力を促します。", "vercelFork": "フォークしましたか？ボタンのリンクの `repository-url` をご自身の GitHub URL に変更してください。", "node": "Node.js 22+", "config": "設定", "dev": "開発",
       "after": "`http://localhost:8787` を開き、管理者としてログインします。AI クレジットを配るには **管理 → モデルプロバイダー** でハブのモデルキーを追加します。",
       "variable": "変数", "default": "デフォルト", "purpose": "用途",
       "vars": {

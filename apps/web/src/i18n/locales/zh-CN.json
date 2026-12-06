@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "中心是一个 Node.js 服务（Express + SQLite），同时提供本网站。",
-      "node": "Node.js 22+", "config": "配置", "dev": "开发",
+      "vercel": "部署到 Vercel", "vercelLead": "一键创建项目、配置免费的 Neon Postgres，并提示填写 `HUB_SECRET`、`ADMIN_EMAIL` 和 `ADMIN_PASSWORD`。", "vercelFork": "已 Fork？把按钮链接中的 `repository-url` 改成你自己的 GitHub 地址。", "node": "Node.js 22+", "config": "配置", "dev": "开发",
       "after": "打开 `http://localhost:8787` 并以管理员身份登录。若要发放 AI 积分，请在 **管理 → 模型提供商** 中添加中心模型密钥。",
       "variable": "变量", "default": "默认值", "purpose": "用途",
       "vars": {

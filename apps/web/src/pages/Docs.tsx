@@ -8,6 +8,10 @@ import { SCOPE_INFO, type Scope } from "../api";
 import { useAuth } from "../auth";
 import { useT } from "../i18n";
 
+// One-click deploy: prompts for HUB_SECRET/ADMIN_EMAIL/ADMIN_PASSWORD and provisions Neon.
+const DEPLOY_URL =
+  "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FArjunwadkarAjay%2Fai-agent-hub&project-name=ai-agent-hub&repository-name=ai-agent-hub&env=HUB_SECRET%2CADMIN_EMAIL%2CADMIN_PASSWORD&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D";
+
 function Head({ k }: { k: string }) {
   const t = useT();
   return (
@@ -71,16 +75,24 @@ export function Quickstart() {
     ["SKILLS_DIR", "./skills", "skills"],
     ["RATE_LIMIT_PER_MINUTE", "120", "rate"],
     ["CORS_ORIGINS", "*", "cors"],
-    ["DEFAULT_MODEL_*", ".env.example", "models"],
+    ["DEFAULT_MODEL_*", "apps/server/.env.example", "models"],
   ];
   return (
     <>
       <Head k="quickstart" />
-      <Toc items={[["node", t("docs.quickstart.node")], ["config", t("docs.quickstart.config")], ["dev", t("docs.quickstart.dev")]]} />
+      <Toc items={[["vercel", t("docs.quickstart.vercel")], ["node", t("docs.quickstart.node")], ["config", t("docs.quickstart.config")], ["dev", t("docs.quickstart.dev")]]} />
+      <h2 id="vercel">{t("docs.quickstart.vercel")}</h2>
+      <p>{t("docs.quickstart.vercelLead")}</p>
+      <p>
+        <a href={DEPLOY_URL} target="_blank" rel="noreferrer">
+          <img src="https://vercel.com/button" alt="Deploy with Vercel" width={135} height={40} />
+        </a>
+      </p>
+      <p><Rich text={t("docs.quickstart.vercelFork")} /></p>
       <h2 id="node">{t("docs.quickstart.node")}</h2>
       <CodeBlock lang="bash" code={`git clone https://github.com/ArjunwadkarAjay/ai-agent-hub.git
 cd ai-agent-hub
-cp .env.example .env        # HUB_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC_URL
+cp apps/server/.env.example .env   # HUB_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC_URL
 npm install
 npm run build
 HUB_SECRET=$(openssl rand -base64 32) ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='change-me-please' npm start`} />

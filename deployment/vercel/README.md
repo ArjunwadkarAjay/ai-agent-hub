@@ -1,56 +1,78 @@
 # Deploying to Vercel
 
-The hub runs as **two Vercel projects**, deployed by GitHub Actions (`.github/workflows/ci-cd.yml`) on every push to `main`, after all tests pass:
+The hub runs as **one Vercel project** — the website and the API in a single deployment — built by `deployment/vercel/build.mjs` with the [Build Output API](https://vercel.com/docs/build-output-api):
 
-| Project | What it serves | Config |
+| Piece | What it is | Output |
 |---|---|---|
-| **server** | REST `/api`, MCP `/mcp`, A2A `/a2a`, agent card (one Node.js function) | `deployment/vercel/server/vercel.json` + `build.mjs` |
-| **web** | The website, and a proxy: `/api`, `/mcp`, `/a2a`, `/.well-known` are rewritten to the server project | `deployment/vercel/web/vercel.json` |
+| **Static site** | the web app (docs, dashboard, admin) | `.vercel/output/static/` |
+| **One function** | Express: REST `/api`, MCP `/mcp`, A2A `/a2a`, agent card | `.vercel/output/functions/api.func/` |
+| **Routing** | `/api`, `/mcp`, `/a2a`, `/.well-known/*` → function; everything else → static files with an SPA fallback | `.vercel/output/config.json` (written by `build.mjs`) |
 
-Users and coding tools only ever use the **web** domain (e.g. `https://ai-agent-hub.vercel.app/mcp`), so login cookies stay first-party.
-Accounts, keys and approvals are stored in **Postgres on Neon** (free plan: 1 GB storage, scales to zero, never pauses the project).
+Everything lives on **one domain**, so login cookies are first-party by construction and there is no proxy hop.
+Data is stored in **Postgres on Neon** (free plan: 1 GB storage, scales to zero).
 
-## One-time setup (about 15 minutes)
+There are two ways to deploy:
 
-You need: a Vercel account, admin access to this GitHub repo, and the Vercel CLI (`npm i -g vercel`).
+1. **One-click** — for people who fork the repo and just want it running (uses Vercel's Git integration, no GitHub setup).
+2. **GitHub Actions** — what this repo uses: tests must pass before every production deploy.
 
-### 1. Create the two projects (without Git auto-deploys)
+Pick **one** — enabling both would deploy twice per push.
 
-Create them from the CLI so Vercel does **not** also connect the Git repo (otherwise every push would deploy twice: once by Vercel's Git integration, once by CI).
+## 1. One-click deploy (for forks)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FArjunwadkarAjay%2Fai-agent-hub&project-name=ai-agent-hub&repository-name=ai-agent-hub&env=HUB_SECRET%2CADMIN_EMAIL%2CADMIN_PASSWORD&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
+
+The button:
+
+- clones the repo into your GitHub account and creates the Vercel project (connected to Git — every push to `main` deploys automatically);
+- asks for **`HUB_SECRET`** (run `openssl rand -base64 32` — keep it stable, it signs logins and encrypts stored model keys), **`ADMIN_EMAIL`** and **`ADMIN_PASSWORD`**;
+- provisions a free **Neon** Postgres and injects `DATABASE_URL` for you.
+
+Then open the project URL, log in with your admin credentials, and add a model key under **Admin → Model providers**.
+
+`PUBLIC_URL` is not needed: on Vercel it defaults to the project's production domain. Set it only if you attach a custom domain.
+
+> **Forking?** To deploy *your* fork rather than this repo, change the `repository-url` parameter in the button's link to your own GitHub URL.
+
+## 2. GitHub Actions deploy (this repo)
+
+The workflow (`.github/workflows/ci-cd.yml`) deploys on every push to `main`, after the SQLite and Postgres test jobs pass. One-time setup (~10 minutes): a Vercel account, admin access to this repo, and the Vercel CLI (`npm i -g vercel`).
+
+### 1. Create the project (without Git auto-deploys)
+
+Create it from the CLI so Vercel does **not** also connect the Git repo (otherwise every push would deploy twice: once by Vercel's Git integration, once by CI).
 
 ```bash
 vercel login
-vercel project create ai-agent-hub-server
 vercel project create ai-agent-hub
 ```
 
-Use any names you like. Each project's production URL is `https://<name>.vercel.app` (or a custom domain you add later).
+Use any name. The production URL is `https://<name>.vercel.app`.
 If you did import the repo through the dashboard, turn off Git deploys: Project → Settings → Git → disconnect the repository.
 
-### 2. Add a Neon Postgres database to the server project
+### 2. Add a Neon Postgres database
 
-Vercel dashboard → **Storage** (or Marketplace) → **Neon** → Create → free plan → **connect it to the server project** (Production; Preview too if you want).
-This adds `DATABASE_URL` (pooled connection) to the project automatically. The hub creates its tables on first start.
+Vercel dashboard → **Storage** (or Marketplace) → **Neon** → Create → free plan → **connect it to the project** (Production; Preview too if you want).
+This adds `DATABASE_URL` (pooled connection) automatically. The hub creates its tables on first start.
 
-### 3. Set the server project's environment variables
+### 3. Set the environment variables
 
-Vercel → server project → Settings → Environment Variables (Production):
+Vercel → project → Settings → Environment Variables (Production):
 
 | Name | Value |
 |---|---|
 | `HUB_SECRET` | Output of `openssl rand -base64 32`. **Keep it stable**: it signs logins and encrypts stored model keys. |
-| `PUBLIC_URL` | The **web** project URL, e.g. `https://ai-agent-hub.vercel.app` (used in the agent card and setup snippets) |
 | `ADMIN_EMAIL` | Your admin login |
 | `ADMIN_PASSWORD` | A strong password (min 8 chars). Change it later from the dashboard if you like. |
 | `DATABASE_URL` | Added by the Neon integration in step 2 |
+| `PUBLIC_URL` | Optional — defaults to `https://<project>.vercel.app`. Set it for a custom domain. |
 
-Optional: `RATE_LIMIT_PER_MINUTE`, `DEFAULT_MODEL_ANTHROPIC` / `_OPENAI` / `_GEMINI`. The web project needs no variables.
+Optional: `RATE_LIMIT_PER_MINUTE`, `DEFAULT_MODEL_ANTHROPIC` / `_OPENAI` / `_GEMINI`.
 
 ### 4. Collect the IDs for GitHub
 
 ```bash
-vercel project inspect ai-agent-hub-server   # shows the project ID (prj_…)
-vercel project inspect ai-agent-hub
+vercel project inspect ai-agent-hub   # shows the project ID (prj_…)
 ```
 
 The team/org ID is under Vercel → Team Settings → General → **Team ID** (`team_…`); for a personal account use your user ID from Account Settings.
@@ -64,42 +86,32 @@ GitHub repo → Settings → Secrets and variables → Actions:
 |---|---|---|
 | Secret | `VERCEL_TOKEN` | The token from step 4 |
 | Secret | `VERCEL_ORG_ID` | `team_…` |
-| Secret | `VERCEL_PROJECT_ID_SERVER` | Server project ID (`prj_…`) |
-| Secret | `VERCEL_PROJECT_ID_WEB` | Web project ID (`prj_…`) |
-| Variable | `HUB_SERVER_URL` | Server production URL, e.g. `https://ai-agent-hub-server.vercel.app` (no trailing slash) |
-| Variable | `HUB_WEB_URL` | Web production URL, e.g. `https://ai-agent-hub.vercel.app` (enables the post-deploy smoke check) |
+| Secret | `VERCEL_PROJECT_ID` | The project ID (`prj_…`) |
+| Variable | `HUB_URL` | Production URL, e.g. `https://ai-agent-hub.vercel.app` (no trailing slash) — used for the post-deploy smoke checks |
 
 ### 6. Deploy
 
 Merge to `main` (or re-run the workflow from the Actions tab). The `deploy` job runs only after the SQLite and Postgres test jobs pass, then:
 
-1. builds and deploys the server, waits for `HUB_SERVER_URL/api/health`;
-2. fills the server URL into the web rewrites, builds and deploys the web site;
-3. checks `HUB_WEB_URL/api/health` through the proxy.
+1. `vercel pull` → `vercel build` (runs `deployment/vercel/build.mjs`: site + API function) → `vercel deploy --prebuilt`;
+2. smoke-checks `$HUB_URL/api/health`, the site HTML and `/.well-known/agent-card.json`.
 
 If a secret is missing, the job stops at "Check deployment settings" and names it.
 
 ### 7. First login
 
-Open the web URL, log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, then:
+Open the URL, log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, then:
 - **Admin → Model providers**: add a hub model key if you want to hand out AI credits;
-- share the web URL — people sign up, get a free key, and connect their tools from **Connect**.
+- share the URL — people sign up, get a free key, and connect their tools from **Connect**.
 
 ## Deploying by hand (optional)
 
-From the repo root, with `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` exported for the project you're deploying:
+From the repo root, with `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` exported:
 
 ```bash
-# server
 vercel pull --yes --environment=production
-vercel build --prod --local-config deployment/vercel/server/vercel.json
-vercel deploy --prebuilt --prod --local-config deployment/vercel/server/vercel.json
-
-# web (switch VERCEL_PROJECT_ID to the web project first)
-rm -rf .vercel && vercel pull --yes --environment=production
-HUB_SERVER_URL=https://ai-agent-hub-server.vercel.app node deployment/vercel/render-web-config.mjs .vercel/web.vercel.json
-vercel build --prod --local-config .vercel/web.vercel.json
-vercel deploy --prebuilt --prod --local-config .vercel/web.vercel.json
+vercel build --prod
+vercel deploy --prebuilt --prod
 ```
 
 ## Notes and limits

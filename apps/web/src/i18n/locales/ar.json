@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "المركز خدمة Node.js واحدة (Express + SQLite) تقدّم هذا الموقع أيضًا.",
-      "node": "Node.js 22+", "config": "الإعداد", "dev": "التطوير",
+      "vercel": "انشر على Vercel", "vercelLead": "نقرة واحدة تنشئ المشروع وقاعدة Neon Postgres المجانية وتحتاج منك `HUB_SECRET` و`ADMIN_EMAIL` و`ADMIN_PASSWORD`.", "vercelFork": "عملت Fork؟ غيّر `repository-url` في رابط الزر إلى رابط GitHub الخاص بك.", "node": "Node.js 22+", "config": "الإعداد", "dev": "التطوير",
       "after": "افتح `http://localhost:8787` وسجّل الدخول كمسؤول. لتوزيع أرصدة الذكاء الاصطناعي أضف مفتاح نموذج من **الإدارة ← مزوّدو النماذج**.",
       "variable": "المتغير", "default": "الافتراضي", "purpose": "الغرض",
       "vars": {

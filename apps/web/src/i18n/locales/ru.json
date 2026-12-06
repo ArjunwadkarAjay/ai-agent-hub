@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "Хаб — это один сервис на Node.js (Express + SQLite), который также раздаёт этот сайт.",
-      "node": "Node.js 22+", "config": "Настройка", "dev": "Разработка",
+      "vercel": "Развёртывание на Vercel", "vercelLead": "Один клик создаёт проект, подключает бесплатный Neon Postgres и запрашивает `HUB_SECRET`, `ADMIN_EMAIL` и `ADMIN_PASSWORD`.", "vercelFork": "Сделали форк? Замените `repository-url` в ссылке кнопки на свой URL GitHub.", "node": "Node.js 22+", "config": "Настройка", "dev": "Разработка",
       "after": "Откройте `http://localhost:8787` и войдите как админ. Чтобы выдавать кредиты ИИ, добавьте ключ модели в разделе **Админ → Провайдеры моделей**.",
       "variable": "Переменная", "default": "По умолчанию", "purpose": "Назначение",
       "vars": {

@@ -36,8 +36,8 @@ jobs:
         run: npm test
       - name: Build all packages and the web app
         run: npm run build
-      - name: Build the Vercel server bundle
-        run: node deployment/vercel/server/build.mjs
+      - name: Build the Vercel bundle (static site + API function)
+        run: node deployment/vercel/build.mjs
 
   test-postgres:
     name: Server tests (Postgres)
@@ -73,14 +73,14 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ vars.HUB_WEB_URL }}
+      url: ${{ vars.HUB_URL }}
     concurrency:
       group: deploy-production
       cancel-in-progress: false
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      HUB_SERVER_URL: ${{ vars.HUB_SERVER_URL }}
+      HUB_URL: ${{ vars.HUB_URL }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -90,11 +90,10 @@ jobs:
 
       - name: Check deployment settings
         env:
-          SERVER_ID: ${{ secrets.VERCEL_PROJECT_ID_SERVER }}
-          WEB_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+          PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           missing=""
-          for v in VERCEL_TOKEN VERCEL_ORG_ID SERVER_ID WEB_ID HUB_SERVER_URL; do
+          for v in VERCEL_TOKEN VERCEL_ORG_ID PROJECT_ID HUB_URL; do
             [ -n "${!v}" ] || missing="$missing $v"
           done
           if [ -n "$missing" ]; then
@@ -105,32 +104,18 @@ jobs:
       - run: npm ci
       - run: npm install --global vercel@${{ env.VERCEL_CLI_VERSION }}
 
-      # ---------- server (API, MCP, A2A) ----------
-      - name: Deploy server
+      # ---------- one project: static site + API function ----------
+      - name: Deploy
         env:
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_SERVER }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           rm -rf .vercel
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          vercel build --prod --local-config deployment/vercel/server/vercel.json --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --local-config deployment/vercel/server/vercel.json --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
-      - name: Server health check
-        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$HUB_SERVER_URL/api/health"
-
-      # ---------- web (site + proxy to the server) ----------
-      - name: Deploy web
-        env:
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+      - name: Smoke check
         run: |
-          rm -rf .vercel
-          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          node deployment/vercel/render-web-config.mjs .vercel/web.vercel.json
-          vercel build --prod --local-config .vercel/web.vercel.json --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --local-config .vercel/web.vercel.json --token="$VERCEL_TOKEN"
-
-      - name: Web smoke check
-        if: vars.HUB_WEB_URL != ''
-        run: |
-          curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "${{ vars.HUB_WEB_URL }}/api/health"
-          curl --fail --silent --show-error "${{ vars.HUB_WEB_URL }}/" | grep -q '<div id="root">'
+          curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$HUB_URL/api/health"
+          curl --fail --silent --show-error "$HUB_URL/" | grep -q '<div id="root">'
+          curl --fail --silent --show-error "$HUB_URL/.well-known/agent-card.json"

@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "হাব একটি Node.js সার্ভিস (Express + SQLite), যা এই ওয়েবসাইটও পরিবেশন করে।",
-      "node": "Node.js 22+", "config": "কনফিগারেশন", "dev": "ডেভেলপমেন্ট",
+      "vercel": "Vercel-এ ডিপ্লয় করুন", "vercelLead": "এক ক্লিকেই প্রজেক্টটি তৈরি হয়, ফ্রি Neon Postgres যুক্ত হয় এবং `HUB_SECRET`, `ADMIN_EMAIL` ও `ADMIN_PASSWORD` চাওয়া হয়।", "vercelFork": "Fork করেছেন? বোতামের লিংকের `repository-url` নিজের GitHub URL দিয়ে বদলান।", "node": "Node.js 22+", "config": "কনফিগারেশন", "dev": "ডেভেলপমেন্ট",
       "after": "`http://localhost:8787` খুলে অ্যাডমিন হিসেবে লগ ইন করুন। AI ক্রেডিট দিতে **অ্যাডমিন → মডেল প্রদানকারী**-তে হাব মডেল কী যোগ করুন।",
       "variable": "ভেরিয়েবল", "default": "ডিফল্ট", "purpose": "উদ্দেশ্য",
       "vars": {

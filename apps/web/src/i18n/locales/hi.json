@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "हब एक Node.js सेवा (Express + SQLite) है जो यह वेबसाइट भी चलाती है।",
-      "node": "Node.js 22+", "config": "कॉन्फ़िगरेशन", "dev": "डेवलपमेंट",
+      "vercel": "Vercel पर डिप्लॉय करें", "vercelLead": "एक क्लिक में प्रोजेक्ट बनता है, मुफ़्त Neon Postgres जुड़ता है और `HUB_SECRET`, `ADMIN_EMAIL` व `ADMIN_PASSWORD` माँगे जाते हैं।", "vercelFork": "Fork किया? बटन लिंक में `repository-url` को अपने GitHub URL से बदलें।", "node": "Node.js 22+", "config": "कॉन्फ़िगरेशन", "dev": "डेवलपमेंट",
       "after": "`http://localhost:8787` खोलें और एडमिन के रूप में लॉग इन करें। AI क्रेडिट देने के लिए **एडमिन → मॉडल प्रदाता** में हब मॉडल कुंजी जोड़ें।",
       "variable": "वेरिएबल", "default": "डिफ़ॉल्ट", "purpose": "उद्देश्य",
       "vars": {

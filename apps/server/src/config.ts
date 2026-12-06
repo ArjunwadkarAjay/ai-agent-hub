@@ -47,7 +47,9 @@ export function loadConfig(overrides: Partial<HubConfig> = {}): HubConfig {
   const port = Number(process.env.PORT ?? 8787);
   const dataDir = overrides.dataDir ?? path.resolve(process.env.DATA_DIR ?? (ON_VERCEL ? "/tmp/hub-data" : path.join(REPO_ROOT, "data")));
   const cors = process.env.CORS_ORIGINS ?? "*";
-  const publicUrl = (process.env.PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/$/, "");
+  // On Vercel default to the project's production domain (one-click deploys set no PUBLIC_URL).
+  const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+  const publicUrl = (process.env.PUBLIC_URL ?? (ON_VERCEL && vercelUrl ? `https://${vercelUrl}` : `http://localhost:${port}`)).replace(/\/$/, "");
   return {
     port,
     host: process.env.HOST ?? "0.0.0.0",

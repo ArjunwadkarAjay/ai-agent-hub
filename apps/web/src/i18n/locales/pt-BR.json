@@ -138,7 +138,7 @@
     },
     "quickstart": {
       "lead": "O hub é um único serviço Node.js (Express + SQLite) que também serve este site.",
-      "node": "Node.js 22+", "config": "Configuração", "dev": "Desenvolvimento",
+      "vercel": "Implantar no Vercel", "vercelLead": "Um clique cria o projeto, provisiona um Neon Postgres gratuito e pede `HUB_SECRET`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`.", "vercelFork": "Fez fork? Troque `repository-url` do link do botão pela sua própria URL do GitHub.", "node": "Node.js 22+", "config": "Configuração", "dev": "Desenvolvimento",
       "after": "Abra `http://localhost:8787` e entre como admin. Para distribuir créditos de IA, adicione uma chave de modelo em **Admin → Provedores de modelo**.",
       "variable": "Variável", "default": "Padrão", "purpose": "Finalidade",
       "vars": {

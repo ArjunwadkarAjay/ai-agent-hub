@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// The build copies skills/ next to the bundle; the web app is served by the separate web project.
+// The build ships skills/ next to the bundle; the site is served as static output by the
+// platform, so the function only handles API/MCP/A2A and must not serve the web dist itself.
 process.env.SKILLS_DIR ??= path.join(here, "skills");
 process.env.WEB_DIST ??= path.join(here, "no-web-dist");
 
