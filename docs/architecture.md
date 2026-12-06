@@ -9,7 +9,7 @@
  (A2A)          │ /.well-known/agent-card.json (public)                 │
                 │                                                       │
  Browser  ───►  │ /api   auth · account · admin · catalog · tools · ask │
-                │ /      web/dist (React)                               │
+                │ /      apps/web/dist (React)                          │
                 └───────┬───────────────┬───────────────┬───────────────┘
                         │               │               │
                  packages/core     SQLite or Postgres LLM providers

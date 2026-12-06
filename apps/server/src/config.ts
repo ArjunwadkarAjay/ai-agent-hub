@@ -56,7 +56,7 @@ export function loadConfig(overrides: Partial<HubConfig> = {}): HubConfig {
     dbPath: process.env.DB_PATH ?? path.join(dataDir, "hub.db"),
     databaseUrl: process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined,
     skillsDir: path.resolve(process.env.SKILLS_DIR ?? path.join(REPO_ROOT, "skills")),
-    webDist: path.resolve(process.env.WEB_DIST ?? path.join(REPO_ROOT, "web", "dist")),
+    webDist: path.resolve(process.env.WEB_DIST ?? path.join(REPO_ROOT, "apps", "web", "dist")),
     secret: overrides.secret ?? loadSecret(dataDir),
     adminEmail: process.env.ADMIN_EMAIL,
     adminPassword: process.env.ADMIN_PASSWORD,
