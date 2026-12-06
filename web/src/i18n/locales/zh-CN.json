@@ -134,11 +134,11 @@
       "s1link": "创建账户", "s1": "立即获得免费 API 密钥。",
       "s2link": "接入编程工具", "s2": "Claude Code、Gemini CLI、Codex、Copilot、Cursor 等。",
       "s3link": "申请 AI 访问", "s3": "使用自己的模型密钥或中心积分。",
-      "s4link": "部署自己的中心", "s4": "使用 Docker 或 Node.js。"
+      "s4link": "部署自己的中心", "s4": "使用 Node.js。"
     },
     "quickstart": {
       "lead": "中心是一个 Node.js 服务（Express + SQLite），同时提供本网站。",
-      "docker": "Docker", "node": "Node.js 22+", "config": "配置", "dev": "开发",
+      "node": "Node.js 22+", "config": "配置", "dev": "开发",
       "after": "打开 `http://localhost:8787` 并以管理员身份登录。若要发放 AI 积分，请在 **管理 → 模型提供商** 中添加中心模型密钥。",
       "variable": "变量", "default": "默认值", "purpose": "用途",
       "vars": {

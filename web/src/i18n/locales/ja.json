@@ -134,11 +134,11 @@
       "s1link": "アカウントを作成", "s1": "無料の API キーがすぐに発行されます。",
       "s2link": "ツールを接続", "s2": "Claude Code、Gemini CLI、Codex、Copilot、Cursor など。",
       "s3link": "AI アクセスを申請", "s3": "自分のモデルキーまたはハブのクレジットで。",
-      "s4link": "自分のハブを運用", "s4": "Docker または Node.js で。"
+      "s4link": "自分のハブを運用", "s4": "Node.js で。"
     },
     "quickstart": {
       "lead": "ハブは 1 つの Node.js サービス（Express + SQLite）で、このサイトも配信します。",
-      "docker": "Docker", "node": "Node.js 22+", "config": "設定", "dev": "開発",
+      "node": "Node.js 22+", "config": "設定", "dev": "開発",
       "after": "`http://localhost:8787` を開き、管理者としてログインします。AI クレジットを配るには **管理 → モデルプロバイダー** でハブのモデルキーを追加します。",
       "variable": "変数", "default": "デフォルト", "purpose": "用途",
       "vars": {

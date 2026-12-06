@@ -134,11 +134,11 @@
       "s1link": "Créez un compte", "s1": "vous recevez immédiatement une clé API gratuite.",
       "s2link": "Connectez votre outil", "s2": "Claude Code, Gemini CLI, Codex, Copilot, Cursor et plus.",
       "s3link": "Demandez l'accès IA", "s3": "avec votre propre clé de modèle ou des crédits du hub.",
-      "s4link": "Hébergez votre hub", "s4": "avec Docker ou Node.js."
+      "s4link": "Hébergez votre hub", "s4": "avec Node.js."
     },
     "quickstart": {
       "lead": "Le hub est un seul service Node.js (Express + SQLite) qui sert aussi ce site web.",
-      "docker": "Docker", "node": "Node.js 22+", "config": "Configuration", "dev": "Développement",
+      "node": "Node.js 22+", "config": "Configuration", "dev": "Développement",
       "after": "Ouvrez `http://localhost:8787` et connectez-vous en admin. Pour distribuer des crédits IA, ajoutez une clé de modèle dans **Admin → Fournisseurs de modèles**.",
       "variable": "Variable", "default": "Défaut", "purpose": "Rôle",
       "vars": {

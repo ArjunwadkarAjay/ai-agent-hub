@@ -76,14 +76,12 @@ export function Quickstart() {
   return (
     <>
       <Head k="quickstart" />
-      <Toc items={[["docker", t("docs.quickstart.docker")], ["node", t("docs.quickstart.node")], ["config", t("docs.quickstart.config")], ["dev", t("docs.quickstart.dev")]]} />
-      <h2 id="docker">{t("docs.quickstart.docker")}</h2>
+      <Toc items={[["node", t("docs.quickstart.node")], ["config", t("docs.quickstart.config")], ["dev", t("docs.quickstart.dev")]]} />
+      <h2 id="node">{t("docs.quickstart.node")}</h2>
       <CodeBlock lang="bash" code={`git clone https://github.com/ArjunwadkarAjay/ai-agent-hub.git
 cd ai-agent-hub
 cp .env.example .env        # HUB_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC_URL
-docker compose up -d --build`} />
-      <h2 id="node">{t("docs.quickstart.node")}</h2>
-      <CodeBlock lang="bash" code={`npm install
+npm install
 npm run build
 HUB_SECRET=$(openssl rand -base64 32) ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='change-me-please' npm start`} />
       <p><Rich text={t("docs.quickstart.after")} /></p>

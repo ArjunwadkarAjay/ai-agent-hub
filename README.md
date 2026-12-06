@@ -17,13 +17,6 @@ HUB_SECRET=$(openssl rand -base64 32) ADMIN_EMAIL=you@example.com ADMIN_PASSWORD
 # → http://localhost:8787
 ```
 
-Or with Docker:
-
-```bash
-cp .env.example .env   # fill in HUB_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC_URL
-docker compose up -d --build
-```
-
 Or on **Vercel** (website + serverless backend + free Neon Postgres, deployed by GitHub Actions on every push to `main`): see [deployment/vercel/README.md](deployment/vercel/README.md).
 
 Connect Claude Code (any MCP client works the same way — URL + bearer header):

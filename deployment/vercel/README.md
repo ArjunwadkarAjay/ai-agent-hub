@@ -109,4 +109,4 @@ vercel deploy --prebuilt --prod --local-config .vercel/web.vercel.json
 - **MCP** uses the stateless Streamable HTTP transport with JSON responses, which suits serverless.
 - **Cold starts** run migrations once per instance (guarded by a Postgres advisory lock).
 - The server bundle is built with esbuild into one file; `better-sqlite3` is excluded because Vercel always uses Postgres.
-- Local development, Docker and tests still use SQLite unless `DATABASE_URL` is set.
+- Local development and tests still use SQLite unless `DATABASE_URL` is set.

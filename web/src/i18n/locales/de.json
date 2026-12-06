@@ -134,11 +134,11 @@
       "s1link": "Konto erstellen", "s1": "du erhältst sofort einen kostenlosen API-Schlüssel.",
       "s2link": "Coding-Tool verbinden", "s2": "Claude Code, Gemini CLI, Codex, Copilot, Cursor und mehr.",
       "s3link": "KI-Zugang anfragen", "s3": "mit eigenem Modellschlüssel oder Hub-Credits.",
-      "s4link": "Eigenen Hub betreiben", "s4": "mit Docker oder Node.js."
+      "s4link": "Eigenen Hub betreiben", "s4": "mit Node.js."
     },
     "quickstart": {
       "lead": "Der Hub ist ein einzelner Node.js-Dienst (Express + SQLite), der auch diese Website ausliefert.",
-      "docker": "Docker", "node": "Node.js 22+", "config": "Konfiguration", "dev": "Entwicklung",
+      "node": "Node.js 22+", "config": "Konfiguration", "dev": "Entwicklung",
       "after": "Öffne `http://localhost:8787` und melde dich als Admin an. Um KI-Credits zu vergeben, füge unter **Admin → Modellanbieter** einen Hub-Modellschlüssel hinzu.",
       "variable": "Variable", "default": "Standard", "purpose": "Zweck",
       "vars": {
